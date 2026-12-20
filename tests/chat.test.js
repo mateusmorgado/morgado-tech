@@ -50,13 +50,13 @@ test('free questions report not_configured when no Gemini key is set', async () 
   assert.equal(res.body.error, 'not_configured');
 });
 
-test('rate-limits a single IP after 12 requests a minute', async () => {
+test('rate-limits a single IP after 10 requests a minute', async () => {
   const codes = [];
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 11; i++) {
     const res = mockRes();
     await chat(mockReq({ method: 'POST', body: {}, ip: '192.0.2.99' }), res);
     codes.push(res.statusCode);
   }
-  assert.deepEqual(codes.slice(0, 12), Array(12).fill(400));
-  assert.equal(codes[12], 429);
+  assert.deepEqual(codes.slice(0, 10), Array(10).fill(400));
+  assert.equal(codes[10], 429);
 });

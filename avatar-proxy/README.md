@@ -42,14 +42,18 @@ To enable automatic deploys on push to `main`:
 ## Configuration already stored on Cloud Run
 
 `GOOGLE_CLOUD_PROJECT`, `LIVE_LOCATION`, `KNOWLEDGE_BUCKET`,
-`KNOWLEDGE_SECRET`, `ALLOWED_ORIGINS`, and optionally avatar/voice and limit settings.
+`KNOWLEDGE_SECRET`, `ALLOWED_ORIGINS`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`,
+and optionally avatar/voice and limit settings (limits can only be lowered, see below).
 
 ## Limits and security
 
-The five-minute timer is enforced per connection. Concurrent and daily counters are
-in memory, per instance, and reset on restarts. They are not a global spending cap.
+Each session ends after 3 minutes. Limits: 2 sessions at once, 20 per UTC day for the whole
+site, 2 per day per IP (`MAX_CONCURRENT`, `MAX_SESSIONS_PER_DAY`, `MAX_PER_IP_PER_DAY`,
+`SESSION_SECONDS` can only lower these). The counters live in the same Upstash Redis store as the
+site's chat limits (`limits.js`), so they hold across instances and restarts. Live sessions are a
+sorted set with an expiry time, so a crashed instance can't leave a slot taken forever. Without
+the Redis variables, or if Redis is down, it falls back to per-instance memory counters.
 Origin checking alone is not authentication and non-browser clients can spoof it.
-Use shared counters and verified session tokens before relying on hard global limits.
 
 Cloud Run and Google model usage incur charges independently of Vercel.
 Use appropriate quotas and budget alerts; alerts alone do not stop spending.

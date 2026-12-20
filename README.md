@@ -21,6 +21,7 @@ Public showcase copy of my portfolio. Private documents (certificates, transcrip
 | Live avatar | Node.js service on Google Cloud Run (`avatar-proxy/`), deployed with Cloud Build |
 | AI | Gemini API, ElevenLabs, Google Text-to-Speech as fallback |
 | Knowledge | Private Cloud Storage bucket, edited through a protected `/admin` area |
+| Rate limits | Upstash Redis shared by the Vercel functions and Cloud Run (atomic Lua scripts, hashed IPs), memory fallback |
 | Tests | Node's built-in test runner, run by GitHub Actions |
 
 ```mermaid
@@ -30,6 +31,7 @@ flowchart LR
   V -->|/api/tts| T[ElevenLabs]
   V -->|WebSocket| R[Cloud Run: avatar]
   C --> K[(Knowledge bucket)]
+  C & T & R -.-> L[(Upstash Redis: rate limits)]
   R --> K
 ```
 

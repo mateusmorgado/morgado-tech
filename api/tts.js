@@ -6,6 +6,7 @@
 //      TTS_VOICE_NAME_DE / _EN -> a Chirp 3 HD stock voice (works for every Google Cloud project)
 // Google auth: GOOGLE_SERVICE_ACCOUNT_JSON (recommended; needed for the cloned voice) or TTS_API_KEY.
 const crypto = require('crypto');
+const { hit, clientIp, LIMITS } = require('../lib/ratelimit');
 
 const LANG = { de: 'de-DE', en: 'en-US' };
 const DEFAULT_VOICE = { de: 'de-DE-Chirp3-HD-Charon', en: 'en-US-Chirp3-HD-Charon' };
@@ -31,13 +32,6 @@ async function accessToken(sa) {
   const j = await r.json();
   tokenCache = { token: j.access_token, exp: Date.now() + j.expires_in * 1000 };
   return tokenCache.token;
-}
-
-const hits = new Map();
-function limited(ip) {
-  const now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 60_000);
-  arr.push(now); hits.set(ip, arr); if (hits.size > 500) hits.clear();
-  return arr.length > 10;
 }
 
 async function elevenlabs(text) {
@@ -79,8 +73,7 @@ module.exports = async (req, res) => {
   const hasEleven = !!(process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID);
   const saJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON, apiKey = process.env.TTS_API_KEY, hasGoogle = !!(saJson || apiKey);
   if (!hasEleven && !hasGoogle) return res.status(503).json({ error: 'not_configured' });
-  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
-  if (limited(ip)) return res.status(429).json({ error: 'rate_limited' });
+  if (await hit('tts', clientIp(req), LIMITS.tts)) return res.status(429).json({ error: 'rate_limited' });
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const lang = body.lang === 'en' ? 'en' : 'de';

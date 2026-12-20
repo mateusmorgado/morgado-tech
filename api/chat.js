@@ -4,6 +4,7 @@
 const { buildPrompt } = require('../lib/knowledge');
 const { RESPONSE_SCHEMA, COMPANION_SCHEMA, buildA2UIMessages } = require('../lib/a2ui');
 const PREDEFINED = require('../lib/predefined.json');
+const { hit, clientIp, LIMITS } = require('../lib/ratelimit');
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const MAX_MESSAGES = 12;      // history sent to the model
@@ -25,21 +26,12 @@ for (const entry of PREDEFINED) {
   }
 }
 
-const hits = new Map();       // very small per-instance rate limit
-function limited(ip) {
-  const now = Date.now(), win = 60_000, max = 12;
-  const arr = (hits.get(ip) || []).filter(t => now - t < win);
-  arr.push(now); hits.set(ip, arr);
-  if (hits.size > 500) hits.clear();
-  return arr.length > max;
-}
-
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
 
-  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
-  if (limited(ip)) return res.status(429).json({ error: 'rate_limited' });
+  const ip = clientIp(req);
+  if (await hit('chat', ip, LIMITS.chat)) return res.status(429).json({ error: 'rate_limited' });
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const lang = body.lang === 'en' ? 'en' : 'de';
@@ -49,6 +41,7 @@ module.exports = async (req, res) => {
     const userText = typeof body.userText === 'string' ? body.userText.trim().slice(0, 400) : '';
     const assistantText = typeof body.assistantText === 'string' ? body.assistantText.trim().slice(0, 800) : '';
     if (!assistantText && !userText) return res.status(400).json({ error: 'bad_request' });
+    if (await hit('gemini', ip, LIMITS.gemini)) return res.status(429).json({ error: 'rate_limited' });
     try {
       const turnText = [
         userText ? `Visitor: ${userText}` : '',
@@ -126,6 +119,7 @@ module.exports = async (req, res) => {
   }
 
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: 'not_configured' });
+  if (await hit('gemini', ip, LIMITS.gemini)) return res.status(429).json({ error: 'rate_limited' });
 
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {

@@ -1890,7 +1890,7 @@
         mic: "Bitte erlaube den Mikrofonzugriff.",
         busy: "Gerade ausgelastet. Bitte später noch einmal versuchen oder den Chat nutzen.",
         end: "Gespräch beendet. Danke fürs Zuhören.",
-        timeout: "Die 5 Minuten sind um. Schreib mir gern über das Kontaktformular.",
+        timeout: "Die 3 Minuten sind um. Schreib mir gern über das Kontaktformular.",
         err: "Verbindung fehlgeschlagen. Bitte nutze den Chat.",
         talk: "Sprich einfach los.",
       },
@@ -1899,7 +1899,7 @@
         mic: "Please allow microphone access.",
         busy: "Busy right now. Please try later or use the chat.",
         end: "Conversation ended. Thanks for listening.",
-        timeout: "The 5 minutes are up. Feel free to reach me via the contact form.",
+        timeout: "The 3 minutes are up. Feel free to reach me via the contact form.",
         err: "Connection failed. Please use the chat.",
         talk: "Just start talking.",
       },
@@ -2612,7 +2612,7 @@
             idle.hidden = true;
             live.hidden = false;
             stage.classList.add("live");
-            left = m.seconds || 300;
+            left = m.seconds || 180;
             timerEl.textContent = fmt(left);
             setStatus(M().talk);
             tick = setInterval(() => {
