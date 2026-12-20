@@ -47,7 +47,7 @@ and optionally avatar/voice and limit settings (limits can only be lowered, see 
 
 ## Limits and security
 
-Each session ends after 3 minutes. Limits: 2 sessions at once, 20 per UTC day for the whole
+Each session ends after 5 minutes. Limits: 2 sessions at once, 20 per UTC day for the whole
 site, 2 per day per IP (`MAX_CONCURRENT`, `MAX_SESSIONS_PER_DAY`, `MAX_PER_IP_PER_DAY`,
 `SESSION_SECONDS` can only lower these). The counters live in the same Upstash Redis store as the
 site's chat limits (`limits.js`), so they hold across instances and restarts. Live sessions are a

@@ -26,7 +26,7 @@ const ORIGIN_MATCHERS = ORIGINS.map(p => p.includes('*')
 const originAllowed = origin => !ORIGIN_MATCHERS.length || ORIGIN_MATCHERS.some(m => typeof m === 'string' ? m === origin : m.test(origin));
 // The avatar is the most expensive feature, so these are hard ceilings: env vars can only lower them.
 const capped = (name, max) => Math.max(1, Math.min(max, +(process.env[name] || max) || max));
-const SESSION_SECONDS = capped('SESSION_SECONDS', 180);       // 3 minutes per visit
+const SESSION_SECONDS = capped('SESSION_SECONDS', 300);       // 5 minutes per visit
 const MAX_CONCURRENT = capped('MAX_CONCURRENT', 2);           // across all instances (shared store)
 const MAX_PER_DAY = capped('MAX_SESSIONS_PER_DAY', 20);       // whole site, per UTC day
 const MAX_PER_IP_DAY = capped('MAX_PER_IP_PER_DAY', 2);
