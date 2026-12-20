@@ -1,0 +1,243 @@
+/* Fonts, colour tokens and page basics */
+/* fonts: self-hosted (DSGVO, no requests to Fontshare/Google). Cabinet Grotesk + Satoshi: ITF Free Font License; JetBrains Mono: OFL */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url(../assets/fonts/cabinet-grotesk-500.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url(../assets/fonts/cabinet-grotesk-700.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url(../assets/fonts/cabinet-grotesk-800.woff2) format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* the statement's "Design." word shuffles through these (subset to the letters D e s i g n .) */
+@font-face {
+  font-family: "St Bauhaus";
+  src: url(../assets/fonts/design-josefin-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "St Swiss";
+  src: url(../assets/fonts/design-archivo-black.woff2) format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "St Serif";
+  src: url(../assets/fonts/design-instrument-serif-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "St Brutal";
+  src: url(../assets/fonts/design-space-mono-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url(../assets/fonts/satoshi-400.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url(../assets/fonts/satoshi-500.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url(../assets/fonts/satoshi-700.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(../assets/fonts/jetbrains-mono-latin-ext.woff2) format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(../assets/fonts/jetbrains-mono-latin.woff2) format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-display: "Cabinet Grotesk", "Satoshi", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-xl: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  --text-2xl: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+  --text-mega: clamp(3.25rem, 1rem + 10vw, 10rem);
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1200px;
+
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --surface-2: #e9eaec;
+  --text: #101524;
+  --muted: #4f586e;
+  --faint: #8890a3;
+  --line: rgba(16, 21, 36, 0.1);
+  --accent: #1e3a8a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(30, 58, 138, 0.1);
+  --warm: #f2b48a;
+  /* white-to-beige accent: cool white for 2/3, then a little peach white. For text and fills on dark ground (night theme, hero, statement band) */
+  --white: #f4f7ff;
+  --beige: #f8dcc8;
+  --white-beige: linear-gradient(90deg, var(--white) 0%, var(--white) 66%, var(--beige) 100%);
+  /* short words (the logo's "Morgado"): the full run from white to beige across the word */
+  --white-beige-short: linear-gradient(90deg, var(--white) 15%, var(--beige) 100%);
+  /* day counterpart on light ground: ink to a deep beige */
+  --ink-beige-short: linear-gradient(90deg, #101524 15%, #a8643c 100%);
+  --hero-bg: #14234b;
+  --hero-ink: #ffffff;
+}
+/* night tokens; the statement band always uses them, in both themes */
+[data-theme="dark"],
+.statement {
+  color-scheme: dark;
+  --bg: #0b0e16;
+  --surface: #121724;
+  --surface-2: #1a2132;
+  --text: #e9edf6;
+  --muted: #9fa8bd;
+  --faint: #6b7489;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #f4f7ff;
+  --accent-ink: #0b0e16;
+  --accent-soft: rgba(244, 247, 255, 0.12);
+  /* night accent: cool white for 2/3, then a little peach white, with soft grain */
+  --accent-grad:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0/120px 120px,
+    var(--white-beige);
+  --hero-bg: #0c1733;
+  --hero-ink: #ffffff;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+.statement h2 {
+  color: #8c96ad;
+}
+.statement h2 .a {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"]
+  :is(
+    .btn-accent,
+    .pubs-orb,
+    .av-btn,
+    .msg.me,
+    .icon-btn.send,
+    .mode-toggle button[aria-selected="true"],
+    .av-start,
+    .av-cta-orb,
+    .ask-pop-go,
+    .gc-toggle,
+    .voice-btn[aria-pressed="true"],
+    .a2ui-btn.primary
+  ) {
+  background: var(--accent-grad);
+}
+[data-theme="dark"] .chat-card[data-mode="avatar"] .av-btn {
+  background: var(--bg);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hdr, 72px) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#projekte {
+  overflow-x: clip;
+}

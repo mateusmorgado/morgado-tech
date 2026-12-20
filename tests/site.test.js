@@ -43,11 +43,11 @@ test('index.html carries valid Person structured data', () => {
   assert.ok(fs.existsSync(path.join(ROOT, img)), `image ${img} exists`);
 });
 
-test('every local asset referenced by the pages exists', () => {
+test('every local asset, stylesheet and script referenced by the pages exists', () => {
   const missing = [];
   for (const page of ['index.html', 'impressum.html', '404.html']) {
     const src = read(page);
-    for (const [, ref] of src.matchAll(/(?:src|href|poster)="((?:\/)?assets\/[^"#?]+)"/g)) {
+    for (const [, ref] of src.matchAll(/(?:src|href|poster)="((?:\/)?(?:assets|css|js)\/[^"#?]+)"/g)) {
       const file = decodeURIComponent(ref.replace(/^\//, ''));
       if (!fs.existsSync(path.join(ROOT, file))) missing.push(`${page}: ${ref}`);
     }

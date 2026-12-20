@@ -16,7 +16,7 @@ Public showcase copy of my portfolio. Private documents (certificates, transcrip
 
 | Part | Technology |
 | --- | --- |
-| Frontend | Plain HTML, CSS and JavaScript (`index.html`), WebGL for the 3D scenes |
+| Frontend | Plain HTML (`index.html`), CSS in `css/`, JavaScript in `js/`, WebGL for the 3D scenes |
 | API | Vercel serverless functions in `api/` (chat, voice, GitHub, cloud panel) |
 | Live avatar | Node.js service on Google Cloud Run (`avatar-proxy/`), deployed with Cloud Build |
 | AI | Gemini API, ElevenLabs, Google Text-to-Speech as fallback |

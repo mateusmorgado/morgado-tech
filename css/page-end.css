@@ -1,0 +1,742 @@
+/* Alexa launch, A2UI showcase, contact bottom, footer and scroll cues */
+/* ---------- Alexa launch: nextTram live in the Amazon Alexa store (compact, opens on click) ---------- */
+section.ms {
+  padding: clamp(2rem, 4vw, 3rem) 0 0;
+}
+.ms-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.ms-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ms-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.ms-bar .ms-t {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.ms-bar .ms-t small {
+  display: block;
+  font: 500 var(--text-xs)/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ms-bar .ms-t b {
+  font-weight: 600;
+}
+.ms-chev {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.3s var(--ease);
+}
+.ms-card.open .ms-chev {
+  transform: rotate(180deg);
+}
+.ms-bar:hover .ms-chev {
+  color: var(--accent);
+}
+.ms-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease);
+}
+.ms-card.open .ms-body {
+  grid-template-rows: 1fr;
+}
+.ms-body > div {
+  overflow: hidden;
+}
+.ms-in {
+  padding: 0 1.25rem 1.25rem calc(1.25rem + 30px + 0.9rem);
+  border-top: 1px solid transparent;
+}
+.ms-in p {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+.ms-say {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.ms-say li {
+  font-size: var(--text-sm);
+  padding: 0.4rem 0.75rem;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.ms-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.ms-btns a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--line);
+  color: var(--text);
+}
+.ms-btns a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ms-btns svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+@media (max-width: 600px) {
+  .ms-in {
+    padding-left: 1.25rem;
+  }
+}
+/* Google A2UI showcase bar under "Ask my AI" */
+.a2ui-ms {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.a2ui-ms .ms-in {
+  padding-right: 1.25rem;
+}
+.a2ui-ms-intro {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 70ch;
+  line-height: 1.55;
+}
+.a2ui-ex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+@media (max-width: 960px) {
+  .a2ui-ex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .a2ui-ex-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.a2ui-ex {
+  appearance: none;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: var(--cur-pointer, pointer);
+  transition:
+    border-color 0.22s,
+    transform 0.25s var(--ease),
+    background 0.22s;
+}
+.a2ui-ex:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+.a2ui-ex-vis {
+  height: 82px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.28rem;
+  overflow: hidden;
+  position: relative;
+}
+.a2ui-ex-vis.img {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--line);
+}
+.a2ui-ex-vis.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.a2ui-ex-vis.img .ex-z {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(12, 15, 28, 0.7);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+.ex-car-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 9px/1 var(--font-mono);
+  color: var(--faint);
+}
+.ex-car-top span {
+  display: inline-flex;
+  gap: 3px;
+}
+.ex-car-top i {
+  font-style: normal;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  color: var(--text);
+}
+.ex-car-card {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.ex-car-card img {
+  width: 48px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--line);
+}
+.ex-car-card div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.ex-car-card b {
+  font: 700 10.5px/1.15 var(--font-display);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex-car-card small {
+  font: 500 9px/1 var(--font-mono);
+  color: var(--accent);
+}
+.ex-form-r {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.ex-inp {
+  height: 17px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0 5px;
+  font: 500 8.5px/17px var(--font-mono);
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex-inp.ta {
+  height: 22px;
+  line-height: 22px;
+}
+.ex-send {
+  align-self: flex-start;
+  height: 16px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 8.5px/16px var(--font-body);
+}
+.ex-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ex-pills span {
+  font: 600 9px/1 var(--font-mono);
+  padding: 3px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.ex-pills span.s {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.ex-tl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.ex-tl span {
+  position: relative;
+  font: 500 9.5px/1.2 var(--font-body);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex-tl span::before {
+  content: "";
+  position: absolute;
+  left: -13.5px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.ex-tl b {
+  font: 600 8.5px/1 var(--font-mono);
+  color: var(--accent);
+  margin-right: 4px;
+}
+.ex-doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: 600 9.5px/1.15 var(--font-body);
+  color: var(--text);
+}
+.ex-doc i {
+  font: 600 8px/1 var(--font-mono);
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-style: normal;
+}
+.a2ui-ex-tag {
+  font: 500 0.65rem/1.1 var(--font-mono);
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+.a2ui-ex-h {
+  font: 700 var(--text-sm)/1.25 var(--font-display);
+  color: var(--text);
+}
+.a2ui-ex-p {
+  font: 400 0.75rem/1.4 var(--font-body);
+  color: var(--muted);
+  flex: 1;
+}
+.a2ui-ex-cta {
+  font: 600 0.72rem/1 var(--font-body);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-top: 0.1rem;
+}
+.a2ui-ex:hover .a2ui-ex-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.a2ui-ms-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font: 400 var(--text-xs)/1.5 var(--font-mono);
+  color: var(--faint);
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+.a2ui-ms-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.68rem;
+}
+/* contact at the bottom of the page: fits the screen between the fixed header and the footer, no dead space */
+@media (min-width: 980px) {
+  section.contact {
+    min-height: calc(100vh - var(--foot, 85px));
+    min-height: calc(100svh - var(--foot, 85px));
+    display: flex;
+    align-items: center;
+    padding: calc(var(--hdr, 72px) + 1.5rem) 0 2rem;
+  }
+  section.contact > .container {
+    flex: 1;
+    max-width: min(100% - 2.5rem, var(--container));
+  }
+  .contact h2 {
+    font-size: clamp(2.4rem, 1.2rem + 2.6vw, 4.4rem);
+    max-width: 13ch;
+  }
+  .contact .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+  .mail {
+    margin-top: 1.5rem;
+  }
+  .contact-meta {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    gap: 1rem 1.5rem;
+  }
+  .contact-sign {
+    margin-top: 1.5rem;
+  }
+  .contact-sign img {
+    width: 76px;
+    height: 76px;
+  }
+  .cform {
+    gap: 0.8rem;
+  }
+}
+@media (max-width: 979px) {
+  section.contact {
+    padding-bottom: 3rem;
+  }
+}
+/* back-to-top button: sits right of the memoji launcher, shows and hides with it (js/site.js) */
+.to-top {
+  position: fixed;
+  left: calc(1rem + 64px + 0.55rem);
+  bottom: calc(1rem + 11px);
+  z-index: 45;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 34px -14px rgba(20, 21, 26, 0.45);
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.55s var(--ease),
+    background 0.25s,
+    color 0.25s;
+  cursor: var(--cur-pointer);
+}
+.to-top.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.to-top svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.25s var(--ease);
+}
+.to-top:hover {
+  background: var(--warm);
+  color: #14151a;
+}
+.to-top:hover svg {
+  transform: translateY(-2px);
+}
+@media (max-width: 560px) {
+  .to-top {
+    left: calc(0.75rem + 54px + 0.5rem);
+    bottom: calc(0.75rem + 8px);
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    transition: opacity 0.2s;
+  }
+}
+@media print {
+  .to-top {
+    display: none;
+  }
+}
+/* footer leaves room for the launcher + back-to-top pair at the bottom left */
+@media (min-width: 701px) {
+  footer .container {
+    padding-left: max(0px, calc(9rem - max(1.25rem, (100vw - var(--container))/2)));
+  }
+}
+/* phones: slim footer, right-aligned next to the launcher; contact photo on the right, no caption; form fills the screen */
+@media (max-width: 700px) {
+  footer {
+    padding: 0.85rem 0 0.9rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+  footer .container {
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 0.2rem;
+    padding-left: 6.5rem;
+    padding-right: 1.4rem;
+  }
+  .foot-links {
+    justify-content: flex-end;
+    gap: 0.15rem 0.9rem;
+  }
+  section.contact {
+    padding-bottom: 1.25rem;
+  }
+  .contact-grid {
+    gap: 2.25rem;
+  }
+  .contact-meta {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    gap: 1.25rem;
+  }
+  .contact-grid > div:first-child {
+    position: relative;
+  }
+  .contact-sign {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+  .contact-sign > div {
+    display: none;
+  }
+  .contact-sign img {
+    width: 96px;
+    height: 96px;
+  }
+  .cform {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: calc(100svh - var(--hdr, 72px) - var(--foot, 80px) - 2.5rem);
+  }
+  .cform .fld:has(textarea) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .cform .fld textarea {
+    flex: 1;
+    max-height: none;
+  }
+  .cform .send {
+    align-self: flex-start;
+  }
+}
+/* phones: a bobbing chevron at the bottom of the hero says the page goes on; fades once scrolling starts */
+.hero-cue {
+  display: none;
+}
+@media (max-width: 700px) {
+  .hero-cue {
+    position: absolute;
+    left: 50%;
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 44px;
+    margin-left: -32px;
+    color: var(--hero-ink);
+    text-decoration: none;
+    opacity: 1;
+    transition: opacity 0.6s var(--ease) 0.4s;
+  }
+  .hero-cue svg {
+    width: 40px;
+    height: 24px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    animation: cueBob 1.9s ease-in-out infinite;
+  }
+  html.hero-intro .hero-cue,
+  html.cue-off .hero-cue {
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s;
+  }
+}
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+/* desktop/tablet: a quiet vertical "scroll" label in the bottom-left corner (container edge, clear of the centred hero text) over a hairline with a small light falling down it, like the hero's meteors.
+   Shows ~2.6 s after the hero lands (after the lede), fades once scrolling starts. */
+.hero-cue .cue-d {
+  display: none;
+}
+@media (min-width: 701px) {
+  .hero-cue {
+    position: absolute;
+    left: max(1.25rem, calc(50% - var(--container) / 2));
+    bottom: clamp(1.25rem, calc(var(--vh) * 4), 2.25rem);
+    z-index: 3;
+    display: block;
+    padding: 0.5rem;
+    margin-left: -0.5rem;
+    color: var(--hero-ink);
+    text-decoration: none;
+    opacity: 1;
+    transition: opacity 0.6s var(--ease);
+  }
+  .hero-cue svg {
+    display: none;
+  }
+  .hero-cue .cue-d {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    opacity: 0;
+  }
+  html:not(.hero-intro) .hero-cue .cue-d {
+    animation: cueIn 1.2s var(--ease) 2.6s forwards;
+  }
+  .cue-t {
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.32em;
+    writing-mode: vertical-rl;
+    margin-bottom: -0.32em;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color 0.3s;
+  }
+  .cue-l {
+    position: relative;
+    width: 1px;
+    height: clamp(30px, calc(var(--vh) * 5.5), 48px);
+    overflow: hidden;
+    background: linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04));
+  }
+  .cue-l::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 45%;
+    background: linear-gradient(transparent, #ffe7d2 70%, #f2b48a);
+    border-radius: 1px;
+    box-shadow: 0 0 6px rgba(242, 180, 138, 0.7);
+    animation: cueFall 2.4s cubic-bezier(0.55, 0, 0.35, 1) infinite;
+  }
+  .hero-cue:hover .cue-t,
+  .hero-cue:focus-visible .cue-t {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  html.hero-intro .hero-cue,
+  html.cue-off .hero-cue {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@keyframes cueIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cueFall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(230%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cue svg {
+    animation: none;
+    opacity: 0.85;
+  }
+  .cue-l::after {
+    animation: none;
+    transform: translateY(60%);
+  }
+  html:not(.hero-intro) .hero-cue .cue-d {
+    animation: none;
+    opacity: 1;
+  }
+}

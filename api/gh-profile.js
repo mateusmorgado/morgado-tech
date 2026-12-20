@@ -1,5 +1,5 @@
 // GET /api/gh-profile  ->  { login, name, avatar, bio, location, followers, following, repos, pinned: [{ name, desc, lang, color, stars }], checked }
-// Feeds the GitHub profile hover preview (assets/doc-preview.js) on the github.com/mateusmorgado link.
+// Feeds the GitHub profile hover preview (js/doc-preview.js) on the github.com/mateusmorgado link.
 // Profile numbers come from the public REST API; pinned repositories are read from the public profile page
 // (falls back to the most recently pushed own repos). Cached for six hours in memory and at the edge.
 const USER = 'mateusmorgado';
