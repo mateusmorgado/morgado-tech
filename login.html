@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Login · Mateus Morgado</title>
+<meta name="description" content="Private area of morgado.tech. Alex is watching.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2314151A'/%3E%3Cg transform='translate(4.5 5) scale(.78)'%3E%3Cpath d='M5.5 28V17a5.25 5.25 0 0 1 10.5 0v11M16 17a5.25 5.25 0 0 1 10.5 0v11' stroke='white' stroke-width='5.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34.2' cy='26.6' r='3.6' fill='%23F2B48A'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/assets/login/alex.glb?v=2" as="fetch" crossorigin>
+<link rel="modulepreload" href="/assets/vendor/three/three.module.min.js">
+<script>
+(function(){const r=document.documentElement;let t=null,l=null;
+  try{t=localStorage.getItem('pref-theme');l=localStorage.getItem('pref-lang')}catch(e){}
+  l=new URLSearchParams(location.search).get('lang')||l;
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  r.dataset.theme=t;if(l==='de'||l==='en'){r.dataset.lang=l;r.lang=l}})();
+</script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js","three/addons/":"/assets/vendor/three/addons/"}}</script>
+<style>
+@font-face{font-family:'Cabinet Grotesk';src:url(/assets/fonts/cabinet-grotesk-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Cabinet Grotesk';src:url(/assets/fonts/cabinet-grotesk-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/assets/fonts/jetbrains-mono-latin.woff2) format('woff2');font-display:swap}
+:root{
+  --display:'Cabinet Grotesk',Satoshi,system-ui,sans-serif;--body:Satoshi,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);--warm:#F2B48A;
+  --bg:#F4F4F1;--ink:#101524;--muted:#4F586E;--faint:#8890A3;--glass:rgba(255,255,255,.55);--glass-line:rgba(16,21,36,.10);
+  --title:linear-gradient(90deg,#101524 15%,#A8643C 100%);
+  --cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l18 9.5-8 2-3.6 7.5z' fill='%23111' stroke='%23F2B48A' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto;
+}
+[data-theme=dark]{--bg:#0B0E16;--ink:#E9EDF6;--muted:#9FA8BD;--faint:#6B7489;--glass:rgba(14,20,36,.5);--glass-line:rgba(255,255,255,.10);
+  --title:linear-gradient(90deg,#F4F7FF 0%,#F4F7FF 55%,#F8DCC8 100%)}
+[data-lang=de] [lang=en]:not(html),[data-lang=en] [lang=de]:not(html){display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;cursor:var(--cur)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) clamp(16px,3vw,40px) 0;z-index:5}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.15rem var(--display)}
+.brand svg{width:34px;height:34px}
+.tools{display:flex;gap:.4rem}
+.pill{appearance:none;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,var(--bg) 40%,transparent);backdrop-filter:blur(8px);height:36px;min-width:36px;padding:0 .75rem;border-radius:999px;font:500 .8rem/1 var(--mono);display:inline-flex;align-items:center;justify-content:center;gap:.35rem;text-decoration:none;cursor:var(--cur)}
+.pill:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.pill svg{width:16px;height:16px}
+[data-lang=de] .lang .en,[data-lang=en] .lang .de{opacity:.45}
+
+/* the door card */
+.card{position:fixed;z-index:4;right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%) translateY(20px);width:min(440px,calc(100vw - 32px));
+  padding:clamp(24px,3vw,38px);border-radius:28px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:0 40px 120px -40px rgba(10,14,30,.45),inset 0 1px 0 rgba(255,255,255,.25);opacity:0;transition:opacity 1s var(--ease) .3s,transform 1.2s var(--ease) .3s}
+.card.in{opacity:1;transform:translateY(-50%)}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--warm) 80%,transparent 90%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+h1{margin:0 0 .5rem;font:800 clamp(2.6rem,4.6vw,4.2rem)/.92 var(--display);letter-spacing:-.03em;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0 0 1.4rem;color:var(--muted);font-size:1.02rem;max-width:34ch}
+#gbtn{min-height:44px;display:flex;align-items:center}
+.state{margin-top:.9rem;font:500 .8rem var(--mono);color:var(--muted);min-height:1.2em}
+.state.bad{color:#E5484D}.state.ok{color:#2E9E6A}
+[data-theme=dark] .state.bad{color:#FF8A8A}[data-theme=dark] .state.ok{color:#7EE2A8}
+.go{display:none;margin-top:.4rem;appearance:none;border:0;border-radius:999px;padding:calc(.85rem + 4px) 1.3rem;background:var(--ink);color:var(--bg);font:700 .95rem var(--body);cursor:var(--cur)}
+.signed .go{display:inline-flex}.signed #gbtn{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px dashed var(--glass-line)}
+.chips span{font:500 .68rem var(--mono);padding:.3rem .55rem;border-radius:7px;border:1px solid var(--glass-line);color:var(--muted)}
+.back{display:inline-block;margin-top:1rem;font-size:.88rem;color:var(--muted);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--muted) 40%,transparent)}
+.back:hover{color:var(--ink)}
+
+/* Alex's speech bubble, pinned next to his head */
+.bubble{position:fixed;z-index:3;left:0;top:0;pointer-events:none;padding:.65rem .95rem;border-radius:18px 18px 18px 4px;background:#fff;color:#101524;font:700 1rem var(--display);
+  box-shadow:0 14px 40px -12px rgba(0,0,0,.35);opacity:0;transform-origin:0 100%;transition:opacity .25s,scale .35s var(--ease);scale:.6;white-space:nowrap}
+.bubble.on{opacity:1;scale:1}
+
+.hint{position:fixed;z-index:3;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;font:500 .72rem var(--mono);color:var(--faint);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+
+/* loading curtain */
+.curtain{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);transition:opacity .8s var(--ease),visibility 0s .8s}
+.alex-ready .curtain,.no-webgl .curtain{opacity:0;visibility:hidden}
+.curtain b{font:800 1.4rem var(--display);letter-spacing:-.02em;display:flex;gap:.1em}
+.curtain b i{font-style:normal;animation:bob 1s var(--ease) infinite}
+.curtain b i:nth-child(2){animation-delay:.1s}.curtain b i:nth-child(3){animation-delay:.2s;color:var(--warm)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* no WebGL: the standing memoji instead */
+.fallback{display:none;position:fixed;left:8vw;bottom:0;height:82vh;z-index:1}
+.no-webgl .fallback{display:block}.no-webgl #stage{display:none}
+
+@media (max-aspect-ratio:9/10){
+  .card{left:50%;right:auto;top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,20px);padding:22px 22px 18px;border-radius:24px}
+  .card.in{transform:translate(-50%,0)}
+  h1{font-size:2.3rem}
+  .lede{font-size:.92rem;margin-bottom:1rem}
+  .chips,.hint{display:none}
+  .fallback{left:50%;translate:-50% 0;height:56vh;bottom:auto;top:10vh}
+}
+@media (prefers-reduced-motion:reduce){.card::before{animation:none}}
+/* Button labels: trim the line box to cap height + baseline so text sits optically centred */
+:is(.pill,.go),:is(.pill,.go) :is(span,.lbl){text-box:trim-both cap alphabetic}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Alex, eine 3D-Figur mit Mateus' m.-Logo, schaut dem Mauszeiger nach / Alex, a 3D character wearing Mateus's m. logo, follows your pointer" role="img"></canvas>
+<img class="fallback" src="/assets/memoji-stand.webp?v=2" alt="">
+<div class="bubble" id="bubble"></div>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Mateus Morgado – Startseite / home">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5.5 28V17a5.25 5.25 0 0 1 10.5 0v11M16 17a5.25 5.25 0 0 1 10.5 0v11" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.2" cy="26.9" r="3.2" fill="#F2B48A"/></svg>
+    <span>Morgado</span>
+  </a>
+  <div class="tools">
+    <button class="pill lang" id="langBtn" aria-label="Sprache wechseln / Switch language"><span class="de">DE</span>/<span class="en">EN</span></button>
+    <button class="pill" id="themeBtn" aria-label="Farbschema wechseln / Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<main class="card" id="card">
+  <h1><span lang="de">Wer da?</span><span lang="en">Who goes there?</span></h1>
+  <p class="lede">
+    <span lang="de">Hier geht's per Login zum Dashboard und zum Storage-Bucket.</span>
+    <span lang="en">Sign in here to reach the dashboard and the storage bucket.</span>
+  </p>
+  <div id="gbtn"></div>
+  <button class="go" id="go"><span lang="de">Zum Dashboard →</span><span lang="en">Open the dashboard →</span></button>
+  <div class="state" id="state" aria-live="polite"></div>
+  <a class="back" href="/"><span lang="de">Kein Mateus? Das Portfolio ist hier entlang →</span><span lang="en">Not Mateus? The portfolio is this way →</span></a>
+  <div class="chips" aria-label="Tech"><span>Google Sign-In</span><span>JWT · RS256</span><span>HttpOnly Cookie</span><span>Vercel Functions</span><span>Cloud Run</span><span>Three.js</span></div>
+</main>
+<div class="curtain" aria-hidden="true"><b><i>m</i><i>.</i><i>·</i></b></div>
+<div class="hint"><span lang="de">Tipp: Stups Alex an</span><span lang="en">Tip: poke Alex</span></div>
+
+<script>
+(() => {
+  const R = document.documentElement, $ = s => document.querySelector(s);
+  const lang = () => R.dataset.lang === 'en' ? 'en' : 'de';
+  const pref = { set(k, v) { try { localStorage.setItem('pref-' + k, v) } catch (e) {} } };
+  if (!R.dataset.lang) { R.dataset.lang = (navigator.language || '').startsWith('de') ? 'de' : 'en'; R.lang = R.dataset.lang; }
+  $('#langBtn').onclick = () => { const l = lang() === 'de' ? 'en' : 'de'; R.dataset.lang = l; R.lang = l; pref.set('lang', l); renderGoogle(); };
+  $('#themeBtn').onclick = () => { const t = R.dataset.theme === 'dark' ? 'light' : 'dark'; R.dataset.theme = t; pref.set('theme', t); renderGoogle(); };
+
+  // ---------- Alex's lines ----------
+  const L = {
+    de: { hi: ['Halt! Wer da?', 'Ich hab dich gesehen.', 'Nur für Mateus.'], poke: ['Hey! Nicht stupsen.', 'Das kitzelt.', 'Ich bin hier der Türsteher.', 'Netter Versuch.', 'Autsch!'],
+      hover: ['Zeig mir dein Google.', 'Na los, trau dich.', 'Ich scanne sehr gründlich.'], idle: ['Ich warte …', 'Ich hab Zeit.', '*pfeift*'],
+      scan: 'Scanne Gesicht …', no: 'Nö. Du bist nicht Mateus.', yes: 'Willkommen zurück, Chef!', err: 'Google antwortet nicht. Nochmal?', setup: 'Login ist noch nicht eingerichtet.',
+      sNo: 'Dieses Google-Konto hat keinen Zutritt.', sYes: 'Angemeldet. Weiter zum Dashboard …', sBack: 'Du bist schon drin.' },
+    en: { hi: ['Halt! Who goes there?', 'I saw you.', 'Mateus only.'], poke: ['Hey! No poking.', 'That tickles.', "I'm the bouncer here.", 'Nice try.', 'Ouch!'],
+      hover: ['Show me your Google.', 'Go on, try it.', 'I scan very thoroughly.'], idle: ["I'm waiting…", "I've got time.", '*whistles*'],
+      scan: 'Scanning face…', no: "Nope. You're not Mateus.", yes: 'Welcome back, boss!', err: "Google didn't answer. Again?", setup: "Sign-in isn't set up yet.",
+      sNo: 'This Google account has no access.', sYes: 'Signed in. On to the dashboard…', sBack: "You're already in." },
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const bubble = $('#bubble');
+  let hideT;
+  function say(text, ms = 2600) { bubble.textContent = text; bubble.classList.add('on'); clearTimeout(hideT); if (ms) hideT = setTimeout(() => bubble.classList.remove('on'), ms); }
+  addEventListener('alex:frame', e => {
+    const h = e.detail; if (!h) return;
+    const portrait = innerWidth / innerHeight < .9;
+    const x = Math.min(innerWidth - bubble.offsetWidth - 12, h.x + (portrait ? 40 : 90)), y = Math.max(70, h.y - (portrait ? 90 : 150));
+    bubble.style.transform = `translate(${x}px,${y}px)`;
+  });
+  addEventListener('alex:poke', () => say(pick(L[lang()].poke)));
+  const stage = () => window.alexStage;
+  const card = $('#card');
+  card.addEventListener('pointerenter', () => { stage() && stage().peek(true); say(pick(L[lang()].hover)); });
+  card.addEventListener('pointerleave', () => { stage() && stage().peek(false); });
+  let idleT; const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => { if (!busy) say(pick(L[lang()].idle)); idle(); }, 14000); };
+  addEventListener('pointermove', idle, { passive: true }); idle();
+
+  // ---------- show the stage ----------
+  const start = () => { card.classList.add('in'); setTimeout(() => say(pick(L[lang()].hi)), 700); };
+  const ready = new MutationObserver(() => { if (R.classList.contains('alex-ready') || R.classList.contains('no-webgl')) { ready.disconnect(); start(); } });
+  ready.observe(R, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(() => { if (!card.classList.contains('in')) { R.classList.add('no-webgl'); start(); } }, 9000);
+
+  // ---------- Google sign-in ----------
+  const state = (t, cls = '') => { const s = $('#state'); s.textContent = t; s.className = 'state ' + cls; };
+  const api = async (op, opts = {}) => {
+    const r = await fetch('/api/admin?op=' + op, { method: opts.method || 'GET', credentials: 'same-origin',
+      headers: opts.body ? { 'content-type': 'application/json', 'x-admin': '1' } : {}, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    let d = {}; try { d = await r.json() } catch (_) {}
+    if (!r.ok) throw Object.assign(new Error(d.error || 'http_' + r.status), { status: r.status });
+    return d;
+  };
+  let clientId = '', busy = false;
+  function renderGoogle() {
+    if (!clientId || !window.google || !google.accounts) return;
+    $('#gbtn').textContent = '';
+    google.accounts.id.renderButton($('#gbtn'), { theme: R.dataset.theme === 'dark' ? 'filled_black' : 'outline', size: 'large', shape: 'pill', text: 'signin_with', width: Math.min(300, card.clientWidth - 50), locale: lang() });
+  }
+  async function onCredential({ credential }) {
+    busy = true; stage() && stage().scan(); say(L[lang()].scan, 0); state('…');
+    const minWait = new Promise(r => setTimeout(r, 1800));   // let the scanner do its thing
+    try {
+      await api('login', { method: 'POST', body: { credential } });
+      await minWait;
+      stage() && stage().approve(); say(L[lang()].yes, 0); state(L[lang()].sYes, 'ok');
+      setTimeout(() => location.assign('/admin'), 2300);
+    } catch (e) {
+      await minWait; busy = false;
+      stage() && stage().reject();
+      if (e.message === 'not_allowed') { say(L[lang()].no, 3200); state(L[lang()].sNo, 'bad'); }
+      else { say(L[lang()].err, 3200); state(L[lang()].err, 'bad'); }
+    }
+  }
+  $('#go').onclick = () => { stage() && stage().approve(); setTimeout(() => location.assign('/admin'), 1400); };
+  (async () => {
+    try { await api('me'); card.classList.add('signed'); state(L[lang()].sBack, 'ok'); return; } catch (_) {}
+    const cfg = await api('config').catch(() => ({}));
+    if (!cfg.clientId) { state(L[lang()].setup); return; }
+    clientId = cfg.clientId;
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => { google.accounts.id.initialize({ client_id: clientId, callback: onCredential, itp_support: true, ux_mode: 'popup' }); renderGoogle(); };
+    document.head.append(s);
+  })();
+})();
+</script>
+<script type="module" src="/assets/login/login.js"></script>
+</body>
+</html>

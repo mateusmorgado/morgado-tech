@@ -1,0 +1,652 @@
+[
+  {
+    "id": "projects_de",
+    "replyLang": "de",
+    "match": [
+      "Welche Projekte hast du gebaut?",
+      "Welche Projekte hast du?",
+      "Zeig mir deine Projekte",
+      "Welche Projekte hast du mit diesen Skills gebaut?"
+    ],
+    "reply": "Ich habe mehrere Live-Projekte umgesetzt: nextTram mit Alexa-Skill und MCP-Server, den KI-Kindergeschichten-Generator mit Gemini und ElevenLabs, die Offline-PWA ChecklistPro sowie ein Python-GIS-Projekt für Geologie-Feldfotos.",
+    "kind": "projects",
+    "projectIds": ["nexttram", "kinderbuch", "checklistpro", "feldfotos"],
+    "followups": [
+      "Zeig mir Bilder von deiner Arbeit",
+      "Welche Cloud- & IT-Skills bringst du mit?",
+      "Welche Zertifikate & Abschlüsse hast du?"
+    ]
+  },
+  {
+    "id": "projects_en",
+    "replyLang": "en",
+    "match": [
+      "Which projects have you built?",
+      "What projects have you built?",
+      "Show me your projects",
+      "Which projects have you built with these skills?"
+    ],
+    "reply": "I've shipped several live projects: nextTram with an Alexa skill and MCP server, an AI Children's Story Generator using Gemini and ElevenLabs, the offline PWA ChecklistPro, and a Python GIS field-photo map.",
+    "kind": "projects",
+    "projectIds": ["nexttram", "kinderbuch", "checklistpro", "feldfotos"],
+    "followups": [
+      "Show me pictures of your work",
+      "What cloud & IT skills do you bring?",
+      "What certificates & degrees do you have?"
+    ]
+  },
+  {
+    "id": "gallery_highlights_de",
+    "replyLang": "de",
+    "match": [
+      "Zeig mir Bilder von deiner Arbeit",
+      "Zeig mir Bilder von deinen Projekten",
+      "Hast du Bilder von deinen Projekten"
+    ],
+    "reply": "Hier ist eine Auswahl aus meinen Projekten: App-Screens, geologische ArcGIS-Karten, Exkursionsfotos und Cloud-Architektur. Klick auf ein Bild, um es im Vollbild anzusehen.",
+    "kind": "gallery",
+    "galleryId": "highlights",
+    "followups": [
+      "Zeig mir deine geologischen Karten",
+      "Zeig mir deine Architektur-Diagramme",
+      "Welche Projekte hast du gebaut?"
+    ]
+  },
+  {
+    "id": "gallery_highlights_en",
+    "replyLang": "en",
+    "match": [
+      "Show me pictures of your work",
+      "Show me pictures of your projects",
+      "Show me screenshots of your work"
+    ],
+    "reply": "Here is a visual tour across my work: app screenshots, ArcGIS geological maps, field photos and cloud architecture. Click any image to open it full screen.",
+    "kind": "gallery",
+    "galleryId": "highlights",
+    "followups": [
+      "Show me your geological maps",
+      "Show me your architecture diagrams",
+      "Which projects have you built?"
+    ]
+  },
+  {
+    "id": "gallery_geology_de",
+    "replyLang": "de",
+    "match": [
+      "Zeig mir deine geologischen Karten",
+      "Zeig mir deine Feldfotos"
+    ],
+    "reply": "Hier sind meine geologischen Karten aus ArcGIS Pro, stratigraphische Profile aus meiner Bachelorarbeit sowie Exkursionsfotos verknüpft mit BGR- und SGU-Geodiensten.",
+    "kind": "gallery",
+    "galleryId": "geology",
+    "followups": [
+      "Was hast du vor der IT gemacht?",
+      "Welche Projekte hast du gebaut?"
+    ]
+  },
+  {
+    "id": "gallery_geology_en",
+    "replyLang": "en",
+    "match": [
+      "Show me your geological maps",
+      "Show me your field photos"
+    ],
+    "reply": "Here are my ArcGIS Pro geological maps and stratigraphic sections from my thesis, alongside field-trip photos joined with BGR and SGU geological web services.",
+    "kind": "gallery",
+    "galleryId": "geology",
+    "followups": [
+      "What did you do before IT?",
+      "Which projects have you built?"
+    ]
+  },
+  {
+    "id": "gallery_arch_de",
+    "replyLang": "de",
+    "match": [
+      "Zeig mir deine Architektur-Diagramme",
+      "Wie ist dein KI-Zwilling gebaut?"
+    ],
+    "reply": "Hier siehst du die Architektur-Diagramme meiner Projekte – von Vercel Serverless Functions und Google Cloud Run bis zu privaten Storage-Buckets, Redis und MongoDB.",
+    "kind": "gallery",
+    "galleryId": "architecture",
+    "followups": [
+      "Welche Cloud- & IT-Skills bringst du mit?",
+      "Wie kann ich dich für ein Gespräch erreichen?"
+    ]
+  },
+  {
+    "id": "gallery_arch_en",
+    "replyLang": "en",
+    "match": [
+      "Show me your architecture diagrams",
+      "How is your AI twin built?"
+    ],
+    "reply": "Here are the system architecture diagrams for my projects – covering Vercel serverless functions, Google Cloud Run, private storage buckets, Redis and MongoDB.",
+    "kind": "gallery",
+    "galleryId": "architecture",
+    "followups": [
+      "What cloud & IT skills do you bring?",
+      "How can I reach you for an interview?"
+    ]
+  },
+  {
+    "id": "gallery_kinderbuch_de",
+    "replyLang": "de",
+    "match": [
+      "Zeig mir Screenshots vom Kinderbuch",
+      "Zeig mir Bilder vom Kinderbuch"
+    ],
+    "reply": "Hier sind die App-Screens meines KI-Kindergeschichten-Generators mit Gemini-Texten, ElevenLabs-Stimme und KI-Illustrationen.",
+    "kind": "gallery",
+    "galleryId": "kinderbuch",
+    "followups": [
+      "Welche Projekte hast du gebaut?",
+      "Zeig mir deine Architektur-Diagramme"
+    ]
+  },
+  {
+    "id": "gallery_kinderbuch_en",
+    "replyLang": "en",
+    "match": [
+      "Show me Kinderbuch screenshots",
+      "Show me pictures of Kinderbuch"
+    ],
+    "reply": "Here are screenshots of my AI Children's Story Generator with Gemini stories, ElevenLabs voice cloning and AI art.",
+    "kind": "gallery",
+    "galleryId": "kinderbuch",
+    "followups": [
+      "Which projects have you built?",
+      "Show me your architecture diagrams"
+    ]
+  },
+  {
+    "id": "gallery_nexttram_de",
+    "replyLang": "de",
+    "match": [
+      "Zeig mir Bilder von nextTram",
+      "Zeig mir Screenshots von nextTram"
+    ],
+    "reply": "Hier sind Einblicke in nextTram auf iPhone, Smartwatch und als Live-Alexa-Skill.",
+    "kind": "gallery",
+    "galleryId": "nexttram",
+    "followups": [
+      "Welche Projekte hast du gebaut?",
+      "Zeig mir deine Architektur-Diagramme"
+    ]
+  },
+  {
+    "id": "gallery_nexttram_en",
+    "replyLang": "en",
+    "match": [
+      "Show me nextTram pictures",
+      "Show me nextTram screenshots"
+    ],
+    "reply": "Here are snapshots of nextTram on iPhone, smartwatch and live on Alexa.",
+    "kind": "gallery",
+    "galleryId": "nexttram",
+    "followups": [
+      "Which projects have you built?",
+      "Show me your architecture diagrams"
+    ]
+  },
+  {
+    "id": "gallery_checklistpro_de",
+    "replyLang": "de",
+    "match": [
+      "Zeig mir Bilder von ChecklistPro",
+      "Zeig mir Screenshots von ChecklistPro"
+    ],
+    "reply": "Hier sind Einblicke in meine Offline-PWA ChecklistPro mit Co-Pilot und vier Farbsets.",
+    "kind": "gallery",
+    "galleryId": "checklistpro",
+    "followups": [
+      "Welche Projekte hast du gebaut?",
+      "Welche Cloud- & IT-Skills bringst du mit?"
+    ]
+  },
+  {
+    "id": "gallery_checklistpro_en",
+    "replyLang": "en",
+    "match": [
+      "Show me ChecklistPro pictures",
+      "Show me ChecklistPro screenshots"
+    ],
+    "reply": "Here are snapshots of my offline React PWA ChecklistPro with its co-pilot and four colour themes.",
+    "kind": "gallery",
+    "galleryId": "checklistpro",
+    "followups": [
+      "Which projects have you built?",
+      "What cloud & IT skills do you bring?"
+    ]
+  },
+  {
+    "id": "timeline_de",
+    "replyLang": "de",
+    "match": [
+      "Was hast du vor der IT gemacht?",
+      "Wie war dein Weg in die IT?",
+      "Erzähl mir von deinem Werdegang"
+    ],
+    "reply": "Ursprünglich habe ich Geologie in Brasilien studiert und ein Austauschjahr in Halle gemacht. Danach habe ich zwei Jahre im Fintech-Kundensupport bei Wirecard gearbeitet und mich bei Devhaus und Techstarter intensiv auf Web, Cloud und IT spezialisiert.",
+    "kind": "timeline",
+    "timeline": [
+      { "when": "2010–2017", "title": "Bachelor Geologie (UFPA) & Austausch MLU Halle", "detail": "GIS mit ArcGIS Pro, Feldkartierung und zwei Kongressbeiträge." },
+      { "when": "2018–2020", "title": "Wirecard Communication Services · Leipzig", "detail": "2 Jahre Customer Service & strukturierte Fehleranalyse in OTRS (DE/EN)." },
+      { "when": "2023", "title": "Devhaus Leipzig · Code & Design Bootcamp", "detail": "660 Std. Full-Stack Webentwicklung (JS/TS, React, Node.js, SQL, UI/UX)." },
+      { "when": "2024–2026", "title": "Techstarter Cloud & Web · AZ-900 · CompTIA", "detail": "12 Monate Vollzeit Cloud/Linux/DevOps, Azure AZ-900 und AI Help Desk." }
+    ],
+    "followups": [
+      "Welche Zertifikate & Abschlüsse hast du?",
+      "Welche Projekte hast du gebaut?",
+      "Wie kann ich dich für ein Gespräch erreichen?"
+    ]
+  },
+  {
+    "id": "timeline_en",
+    "replyLang": "en",
+    "match": [
+      "What did you do before IT?",
+      "How did you transition into IT?",
+      "Tell me about your background"
+    ],
+    "reply": "I originally studied Geology in Brazil with an exchange year in Halle, then spent two years in fintech ticket support at Wirecard before completing full-time web and cloud programs at Devhaus and Techstarter.",
+    "kind": "timeline",
+    "timeline": [
+      { "when": "2010–2017", "title": "B.Sc. Geology (UFPA) & Exchange at MLU Halle", "detail": "ArcGIS Pro mapping, sedimentology thesis and two congress papers." },
+      { "when": "2018–2020", "title": "Wirecard Communication Services · Leipzig", "detail": "2 years of structured troubleshooting and OTRS ticket support (DE/EN)." },
+      { "when": "2023", "title": "Devhaus Leipzig · Code & Design Bootcamp", "detail": "660 h full-stack web development (JS/TS, React, Node.js, SQL, UI/UX)." },
+      { "when": "2024–2026", "title": "Techstarter Cloud & Web · AZ-900 · CompTIA", "detail": "12-month full-time Cloud/Linux/DevOps program plus AZ-900 and CompTIA." }
+    ],
+    "followups": [
+      "What certificates & degrees do you have?",
+      "Which projects have you built?",
+      "How can I reach you for an interview?"
+    ]
+  },
+  {
+    "id": "credentials_de",
+    "replyLang": "de",
+    "match": [
+      "Welche Zertifikate & Abschlüsse hast du?",
+      "Welche Zertifikate hast du?",
+      "Welche Abschlüsse hast du?"
+    ],
+    "reply": "Ich habe das CompTIA AI Help Desk Essentials Zertifikat, bin Microsoft Azure AZ-900 zertifiziert und habe die Ausbildungen bei Techstarter und Devhaus sowie meinen Bachelor in Geologie abgeschlossen. Du kannst alle Nachweise direkt öffnen.",
+    "kind": "credentials",
+    "credentialIds": ["comptia", "az900", "techstarter", "devhaus", "bachelor"],
+    "followups": [
+      "Welche Cloud- & IT-Skills bringst du mit?",
+      "Was hast du vor der IT gemacht?",
+      "Wie kann ich dich für ein Gespräch erreichen?"
+    ]
+  },
+  {
+    "id": "credentials_en",
+    "replyLang": "en",
+    "match": [
+      "What certificates & degrees do you have?",
+      "What certificates do you have?",
+      "What qualifications do you have?"
+    ],
+    "reply": "I hold CompTIA AI Help Desk Essentials and Microsoft Azure Fundamentals (AZ-900), completed full-time programs at Techstarter and Devhaus, and hold a Bachelor's degree in Geology. You can open each document directly below.",
+    "kind": "credentials",
+    "credentialIds": ["comptia", "az900", "techstarter", "devhaus", "bachelor"],
+    "followups": [
+      "What cloud & IT skills do you bring?",
+      "What did you do before IT?",
+      "How can I reach you for an interview?"
+    ]
+  },
+  {
+    "id": "skills_de",
+    "replyLang": "de",
+    "match": [
+      "Welche Cloud- & IT-Skills bringst du mit?",
+      "Welche Skills hast du?",
+      "Welche Tech-Skills bringst du mit?"
+    ],
+    "reply": "Ich verbinde zwei Jahre Ticket-Support auf Deutsch und Englisch mit Cloud-Praxis in Google Cloud, Azure (AZ-900), AWS, Linux und Docker sowie Webentwicklung mit JavaScript, React, Node.js und Python.",
+    "kind": "skills",
+    "skills": [
+      { "group": "cloud", "label": "Google Cloud Run & GCS", "level": "strong" },
+      { "group": "cloud", "label": "Azure (AZ-900) & AWS", "level": "strong" },
+      { "group": "cloud", "label": "Docker & Linux", "level": "strong" },
+      { "group": "cloud", "label": "CI/CD & Vercel", "level": "strong" },
+      { "group": "cloud", "label": "Terraform & Ansible", "level": "working" },
+      { "group": "support", "label": "OTRS Ticketing", "level": "strong" },
+      { "group": "support", "label": "Fehleranalyse & Doku", "level": "strong" },
+      { "group": "support", "label": "KI im Help Desk (CompTIA)", "level": "strong" },
+      { "group": "web", "label": "HTML / CSS / JS", "level": "strong" },
+      { "group": "web", "label": "React / Next.js & Node.js", "level": "strong" },
+      { "group": "web", "label": "Python & REST APIs", "level": "working" },
+      { "group": "web", "label": "Jest / Cypress / Postman", "level": "working" }
+    ],
+    "followups": [
+      "Welche Projekte hast du gebaut?",
+      "Welche Zertifikate & Abschlüsse hast du?",
+      "Wie kann ich dich für ein Gespräch erreichen?"
+    ]
+  },
+  {
+    "id": "skills_en",
+    "replyLang": "en",
+    "match": [
+      "What cloud & IT skills do you bring?",
+      "What are your skills?",
+      "What tech skills do you have?"
+    ],
+    "reply": "I combine two years of bilingual ticket support with hands-on cloud skills across Google Cloud, Azure (AZ-900), AWS, Linux and Docker, plus web and API development with JavaScript, React, Node.js and Python.",
+    "kind": "skills",
+    "skills": [
+      { "group": "cloud", "label": "Google Cloud Run & GCS", "level": "strong" },
+      { "group": "cloud", "label": "Azure (AZ-900) & AWS", "level": "strong" },
+      { "group": "cloud", "label": "Docker & Linux", "level": "strong" },
+      { "group": "cloud", "label": "CI/CD & Vercel", "level": "strong" },
+      { "group": "cloud", "label": "Terraform & Ansible", "level": "working" },
+      { "group": "support", "label": "OTRS Ticketing", "level": "strong" },
+      { "group": "support", "label": "Troubleshooting & Docs", "level": "strong" },
+      { "group": "support", "label": "AI Help Desk (CompTIA)", "level": "strong" },
+      { "group": "web", "label": "HTML / CSS / JS", "level": "strong" },
+      { "group": "web", "label": "React / Next.js & Node.js", "level": "strong" },
+      { "group": "web", "label": "Python & REST APIs", "level": "working" },
+      { "group": "web", "label": "Jest / Cypress / Postman", "level": "working" }
+    ],
+    "followups": [
+      "Which projects have you built?",
+      "What certificates & degrees do you have?",
+      "How can I reach you for an interview?"
+    ]
+  },
+  {
+    "id": "contact_de",
+    "replyLang": "de",
+    "match": [
+      "Wie kann ich dich für ein Gespräch erreichen?",
+      "Wie kann ich dich erreichen?",
+      "Wie kann ich dich kontaktieren?"
+    ],
+    "reply": "Am schnellsten erreichst du Mateus direkt über das Formular hier im Chat oder per E-Mail an mateus@morgado.tech. Er meldet sich persönlich bei dir zurück.",
+    "kind": "contact",
+    "contactSubject": "Gesprächsanfrage",
+    "contactMessage": "Hallo Mateus, ich habe dein Portfolio gesehen und würde dich gern zu einem Gespräch einladen.",
+    "followups": [
+      "Welche Projekte hast du gebaut?",
+      "Welche Zertifikate & Abschlüsse hast du?"
+    ]
+  },
+  {
+    "id": "contact_en",
+    "replyLang": "en",
+    "match": [
+      "How can I reach you for an interview?",
+      "How can I contact you?",
+      "How can I reach you?"
+    ],
+    "reply": "The fastest way to reach Mateus is right here via the contact form below or by emailing mateus@morgado.tech. He will get back to you personally.",
+    "kind": "contact",
+    "contactSubject": "Interview inquiry",
+    "contactMessage": "Hi Mateus, I checked out your portfolio and would love to schedule a conversation.",
+    "followups": [
+      "Which projects have you built?",
+      "What certificates & degrees do you have?"
+    ]
+  },
+  {
+    "id": "favorites_books_de",
+    "replyLang": "de",
+    "match": [
+      "Was ist dein Lieblingsbuch?",
+      "Was sind deine Lieblingsbücher?",
+      "Welche Bücher liest du gern?",
+      "Welche Bücher empfiehlst du?",
+      "Welche Bücher magst du?"
+    ],
+    "reply": "Ich lese viel über Wissenschaft, Denken und Produktarbeit – zum Beispiel Determined von Robert Sapolsky, Thinking, Fast and Slow, Building a Second Brain, alles von Brené Brown und Everything Is Tuberculosis. Schau dir die Cover direkt hier an!",
+    "kind": "favorites",
+    "favoriteId": "books",
+    "followups": [
+      "Was liest du gerade?",
+      "Was ist dein Lieblingsfilm?",
+      "Welche Serien schaust du gern?"
+    ]
+  },
+  {
+    "id": "favorites_books_en",
+    "replyLang": "en",
+    "match": [
+      "What is your favorite book?",
+      "What's your favorite book?",
+      "What are your favorite books?",
+      "What books do you like?",
+      "What books do you recommend?"
+    ],
+    "reply": "I read a lot across science, thinking and product craft — favorites include Determined by Robert Sapolsky, Thinking, Fast and Slow, Building a Second Brain, everything by Brené Brown, and Everything Is Tuberculosis. Flip through the covers below!",
+    "kind": "favorites",
+    "favoriteId": "books",
+    "followups": [
+      "What are you reading right now?",
+      "What's your favorite movie?",
+      "What series do you like?"
+    ]
+  },
+  {
+    "id": "favorites_reading_de",
+    "replyLang": "de",
+    "match": [
+      "Was liest du gerade?",
+      "Welches Buch liest du gerade?",
+      "Was liest du aktuell?"
+    ],
+    "reply": "Gerade liegen drei ganz unterschiedliche Bücher auf meinem Tisch: Claude Code von O'Reilly, The Courage to Be Disliked von Ichiro Kishimi und Game Changer von Rachel Reid.",
+    "kind": "favorites",
+    "favoriteId": "reading",
+    "followups": [
+      "Was sind deine Lieblingsbücher?",
+      "Was ist dein Lieblingsfilm?",
+      "Welche Projekte hast du gebaut?"
+    ]
+  },
+  {
+    "id": "favorites_reading_en",
+    "replyLang": "en",
+    "match": [
+      "What are you reading right now?",
+      "What are you reading?",
+      "What book are you reading?"
+    ],
+    "reply": "Right now I have three very different books going at once: Claude Code from O'Reilly, The Courage to Be Disliked by Ichiro Kishimi, and Game Changer by Rachel Reid.",
+    "kind": "favorites",
+    "favoriteId": "reading",
+    "followups": [
+      "What are your favorite books?",
+      "What's your favorite movie?",
+      "Which projects have you built?"
+    ]
+  },
+  {
+    "id": "favorites_movies_de",
+    "replyLang": "de",
+    "match": [
+      "Was ist dein Lieblingsfilm?",
+      "Was sind deine Lieblingsfilme?",
+      "Welche Filme magst du?",
+      "Welche Filme schaust du gern?"
+    ],
+    "reply": "Meine All-Time-Favoriten sind Parasite, The Social Network, Chihiros Reise ins Zauberland sowie die brasilianischen Klassiker City of God und Central Station. Zieh dir einfach ein Poster vor!",
+    "kind": "favorites",
+    "favoriteId": "movies",
+    "followups": [
+      "Welche Serien schaust du gern?",
+      "Was ist dein Lieblingsbuch?",
+      "Was liest du gerade?"
+    ]
+  },
+  {
+    "id": "favorites_movies_en",
+    "replyLang": "en",
+    "match": [
+      "What is your favorite movie?",
+      "What's your favorite movie?",
+      "What are your favorite movies?",
+      "What movies do you like?",
+      "What is your favorite film?"
+    ],
+    "reply": "My all-time favorite films are Parasite, The Social Network, Spirited Away, and the Brazilian classics City of God and Central Station. Tap any poster below to pull it up!",
+    "kind": "favorites",
+    "favoriteId": "movies",
+    "followups": [
+      "What series do you like?",
+      "What's your favorite book?",
+      "What are you reading right now?"
+    ]
+  },
+  {
+    "id": "favorites_series_de",
+    "replyLang": "de",
+    "match": [
+      "Welche Serien schaust du gern?",
+      "Was ist deine Lieblingsserie?",
+      "Was sind deine Lieblingsserien?",
+      "Welche Serie schaust du gerade?"
+    ],
+    "reply": "Zu meinen Lieblingsserien zählen Fleabag, Succession, Game of Thrones, HBOs Looking und Pluribus.",
+    "kind": "favorites",
+    "favoriteId": "series",
+    "followups": [
+      "Was ist dein Lieblingsfilm?",
+      "Was ist dein Lieblingsbuch?",
+      "Welche Projekte hast du gebaut?"
+    ]
+  },
+  {
+    "id": "favorites_series_en",
+    "replyLang": "en",
+    "match": [
+      "What series do you like?",
+      "What's your favorite series?",
+      "What is your favorite TV show?",
+      "What's your favorite TV show?",
+      "What are you watching right now?"
+    ],
+    "reply": "My favorite series include Fleabag, Succession, Game of Thrones, HBO's Looking, and Pluribus.",
+    "kind": "favorites",
+    "favoriteId": "series",
+    "followups": [
+      "What's your favorite movie?",
+      "What's your favorite book?",
+      "Which projects have you built?"
+    ]
+  },
+  {
+    "id": "location_places_de",
+    "replyLang": "de",
+    "match": [
+      "Woher kommst du?",
+      "Wo kommst du her?",
+      "Wo hast du gelebt?",
+      "Wo wohnst du?",
+      "Welche Orte haben dich geprägt?"
+    ],
+    "reply": "Ich komme ursprünglich aus Belém im brasilianischen Amazonasgebiet, habe mein Austauschjahr in Halle (Saale) gemacht, danach in Leipzig gearbeitet und gecodet – und bin heute zwischen Berlin und Leipzig zu Hause.",
+    "kind": "location",
+    "locations": [
+      {
+        "name": "Belém",
+        "region": "Pará, Brasilien",
+        "lat": -1.4558,
+        "lng": -48.5044,
+        "zoom": 12,
+        "note": "Heimatstadt am Amazonas-Delta und Geologie-Studium an der UFPA.",
+        "tag": "Heimat"
+      },
+      {
+        "name": "Halle (Saale)",
+        "region": "Sachsen-Anhalt, Deutschland",
+        "lat": 51.4828,
+        "lng": 11.9697,
+        "zoom": 12,
+        "note": "Austauschjahr in Angewandten Geowissenschaften an der MLU Halle.",
+        "tag": "Austausch"
+      },
+      {
+        "name": "Leipzig",
+        "region": "Sachsen, Deutschland",
+        "lat": 51.3397,
+        "lng": 12.3731,
+        "zoom": 12,
+        "note": "Kundenservice bei Wirecard, Devhaus-Bootcamp und Heimat von nextTram.",
+        "tag": "Station"
+      },
+      {
+        "name": "Berlin",
+        "region": "Deutschland",
+        "lat": 52.52,
+        "lng": 13.405,
+        "zoom": 11,
+        "note": "Aktuelle Basis für Cloud, Webentwicklung und IT-Support.",
+        "tag": "Heute"
+      }
+    ],
+    "followups": [
+      "Was hast du vor der IT gemacht?",
+      "Welche Projekte hast du gebaut?",
+      "Was sind deine Lieblingsbücher?"
+    ]
+  },
+  {
+    "id": "location_places_en",
+    "replyLang": "en",
+    "match": [
+      "Where are you from?",
+      "Where do you come from?",
+      "Where have you lived?",
+      "Where do you live?",
+      "Which places shaped you?"
+    ],
+    "reply": "I'm originally from Belém in the Brazilian Amazon, spent my university exchange year in Halle (Saale), worked and trained in Leipzig, and am now based between Berlin and Leipzig.",
+    "kind": "location",
+    "locations": [
+      {
+        "name": "Belém",
+        "region": "Pará, Brazil",
+        "lat": -1.4558,
+        "lng": -48.5044,
+        "zoom": 12,
+        "note": "Hometown on the Amazon delta and B.Sc. in Geology at UFPA.",
+        "tag": "Hometown"
+      },
+      {
+        "name": "Halle (Saale)",
+        "region": "Saxony-Anhalt, Germany",
+        "lat": 51.4828,
+        "lng": 11.9697,
+        "zoom": 12,
+        "note": "Exchange year in Applied Geosciences at MLU Halle.",
+        "tag": "Exchange"
+      },
+      {
+        "name": "Leipzig",
+        "region": "Saxony, Germany",
+        "lat": 51.3397,
+        "lng": 12.3731,
+        "zoom": 12,
+        "note": "Customer support at Wirecard, Devhaus bootcamp, and home of nextTram.",
+        "tag": "Chapter"
+      },
+      {
+        "name": "Berlin",
+        "region": "Germany",
+        "lat": 52.52,
+        "lng": 13.405,
+        "zoom": 11,
+        "note": "Current base for cloud, web development, and IT support.",
+        "tag": "Now"
+      }
+    ],
+    "followups": [
+      "What did you do before IT?",
+      "Which projects have you built?",
+      "What are your favorite books?"
+    ]
+  }
+]

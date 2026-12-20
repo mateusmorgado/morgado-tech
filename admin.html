@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Morgado</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2314151A'/%3E%3Cg transform='translate(4.5 5) scale(.78)'%3E%3Cpath d='M5.5 28V17a5.25 5.25 0 0 1 10.5 0v11M16 17a5.25 5.25 0 0 1 10.5 0v11' stroke='white' stroke-width='5.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34.2' cy='26.6' r='3.6' fill='%23F2B48A'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cabinet Grotesk';src:url(/assets/fonts/cabinet-grotesk-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cabinet Grotesk';src:url(/assets/fonts/cabinet-grotesk-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/assets/fonts/jetbrains-mono-latin.woff2) format('woff2');font-display:swap}
+:root{
+  --bg:#0B0E16;--surface:#121724;--surface-2:#1A2132;--side:#0C1733;
+  --text:#E9EDF6;--muted:#9FA8BD;--faint:#6B7489;--line:rgba(255,255,255,.08);
+  --white:#F4F7FF;--beige:#F8DCC8;--warm:#F2B48A;--ok:#7EE2A8;--bad:#FF8A8A;
+  --display:'Cabinet Grotesk',Satoshi,system-ui,sans-serif;--body:Satoshi,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+[hidden]{display:none!important}
+.mono{font-family:var(--mono)}
+.sub{color:var(--faint);font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.logo{font:800 22px var(--display);background:linear-gradient(90deg,var(--white) 15%,var(--beige));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.logo small{display:block;font:500 11px var(--mono);-webkit-text-fill-color:var(--faint);letter-spacing:.12em;margin-top:4px}
+.btn{padding:15.5px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:opacity .2s,background .2s;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.p{background:var(--white);color:var(--bg)}
+.btn.g{border:1px solid rgba(255,255,255,.14)}
+.btn.g:hover:not(:disabled){background:rgba(255,255,255,.06)}
+.btn.s{padding:10px 10px;font-size:12px;border-radius:9px}
+.btn.danger{color:var(--bad)}
+input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+
+/* ---------- sign in ---------- */
+#gate{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 85% 110%,rgba(242,180,138,.16),transparent 60%),var(--side)}
+.gate{background:rgba(18,23,36,.75);border:1px solid var(--line);border-radius:22px;padding:36px;max-width:400px;width:100%;display:flex;flex-direction:column;gap:18px;backdrop-filter:blur(10px)}
+.gate h1{font:800 30px var(--display);margin:0}
+.gate p{margin:0;color:var(--muted)}
+#gbtn{min-height:44px}
+.err{color:var(--bad);font-size:14px}
+.note{font-size:13px;color:var(--faint)}
+
+/* ---------- app shell ---------- */
+#app{display:flex;min-height:100%}
+.side{width:236px;flex:none;background:var(--side);padding:28px 20px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+.side .logo{margin-bottom:26px}
+.nav{padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:500;display:flex;gap:10px;align-items:center;text-align:left;width:100%}
+.nav:hover{color:var(--text)}
+.nav.on{background:rgba(244,247,255,.1);color:#fff}
+.nav.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warm)}
+.nav.off{opacity:.55;cursor:default}
+.nav.off span{font:10px var(--mono);border:1px solid var(--faint);border-radius:6px;padding:0 5px;margin-left:auto}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.me b{display:block;color:var(--text);font-weight:500}
+.me button{color:var(--muted);text-decoration:underline;padding:0;font-size:13px}
+.av{width:34px;height:34px;flex:none;border-radius:50%;background:var(--warm);display:grid;place-items:center;font:800 15px var(--display);color:var(--side)}
+main{flex:1;min-width:0;padding:28px 32px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1.hi{font:800 34px var(--display);margin:2px 0 0}
+h2{font:700 19px var(--display);margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lock{font:12px var(--mono);color:var(--muted);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:6px 12px}
+.lock b{color:var(--ok);font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.view{display:flex;flex-direction:column;gap:22px}
+
+/* ---------- knowledge ---------- */
+.files{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:12px var(--mono);padding:6px 10px;border-radius:9px;background:var(--surface-2);color:var(--muted)}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--white);color:var(--bg)}
+.chip.add{background:none;border:1px dashed var(--faint)}
+.chip .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warm);margin-left:6px;vertical-align:middle}
+.k-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+#editor{min-height:58vh;resize:vertical;font:13px/1.75 var(--mono);color:#C9D1E3;padding:16px;border-radius:12px;tab-size:2}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{margin-left:auto;font:12px var(--mono);color:var(--faint);text-align:right}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.hist{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow:auto}
+.hist button{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font:12px var(--mono);color:var(--muted);text-align:left}
+.hist button:hover,.hist button.on{color:var(--text);outline:1px solid var(--faint)}
+.test{display:flex;flex-direction:column;gap:8px}
+.answer{font-size:14px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.empty{color:var(--faint);font-size:14px}
+
+/* ---------- job hunt ---------- */
+.portals{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.po{position:relative;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;text-decoration:none;display:block;transition:background .2s}
+.po:hover{background:#222A3E}
+.po small{display:block;font:11px var(--mono);color:var(--faint);font-weight:400;margin-top:2px}
+.po .x{position:absolute;top:6px;right:8px;color:var(--faint);font-size:12px;opacity:0}
+.po:hover .x{opacity:1}
+.po.add{background:none;border:1px dashed var(--faint);color:var(--muted);text-align:left}
+.sheet{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;text-decoration:none;background:linear-gradient(110deg,#1A2132,#22304F 60%,rgba(242,180,138,.28));border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.sheet:hover{transform:translateY(-1px);border-color:rgba(242,180,138,.5)}
+.sheet b{display:block;font:700 18px var(--display)}
+.sheet small{color:var(--muted);font-size:13px}
+.sheet-ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--warm);color:var(--side);display:grid;place-items:center;font-size:22px}
+.sheet-go{margin-left:auto;font-size:20px;color:var(--warm)}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(480px,92vw)}
+dialog::backdrop{background:rgba(5,8,15,.7)}
+dialog form{display:flex;flex-direction:column;gap:12px}
+dialog h3{margin:0;font:700 19px var(--display)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+@media(max-width:1000px){.k-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  #app{flex-direction:column}
+  .side{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 16px;gap:4px}
+  .side .logo{margin:0 auto 0 0}
+  .nav{width:auto;padding:8px 10px}
+  .nav.off{display:none}
+  .me{margin:0;width:100%;justify-content:flex-end}
+  main{padding:20px 16px}
+  h1.hi{font-size:28px}
+  .two{grid-template-columns:1fr}
+}
+/* Button labels: trim the line box to cap height + baseline so text sits optically centred */
+:is(.btn,.nav),:is(.btn,.nav) :is(span,.lbl){text-box:trim-both cap alphabetic}
+</style>
+</head>
+<body>
+
+<section id="gate" hidden>
+  <div class="gate">
+    <a class="logo" href="/">Morgado<small>// ADMIN</small></a>
+    <h1>Private area</h1>
+    <p>Only Mateus's Google account can open this page.</p>
+    <div id="gbtn"></div>
+    <div id="gerr" class="err" hidden></div>
+    <div id="gsetup" class="note" hidden>Sign-in isn't set up yet: GOOGLE_CLIENT_ID, ADMIN_EMAIL and ADMIN_SESSION_SECRET are missing in Vercel.</div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside class="side">
+    <a class="logo" href="/">Morgado<small>// ADMIN</small></a>
+    <button class="nav on" data-view="knowledge">Chatbot knowledge</button>
+    <button class="nav" data-view="jobs">Job hunt</button>
+    <span class="nav off">Recruiter radar<span>later</span></span>
+    <div class="me"><div class="av">m.</div><div><b id="meName">Mateus</b><button id="logout">Sign out</button></div></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div><div class="sub">morgado.tech/admin</div><h1 class="hi" id="hello">Hello, Mateus</h1></div>
+      <div class="lock">🔒 only <b>your Google account</b> can open this page</div>
+    </div>
+
+    <!-- ===== knowledge ===== -->
+    <div class="view" id="v-knowledge">
+      <div class="k-grid">
+        <section class="card">
+          <h2>Chatbot knowledge <span class="sub">private cloud storage bucket</span></h2>
+          <div class="files" id="files"><span class="empty">Loading files…</span></div>
+          <textarea id="editor" spellcheck="true" disabled placeholder="Pick a file above."></textarea>
+          <div class="row">
+            <button class="btn p" id="save" disabled>Save &amp; publish</button>
+            <button class="btn g" id="revert" disabled>Discard changes</button>
+            <button class="btn g danger" id="del" disabled>Delete file</button>
+            <div class="status" id="kstatus"></div>
+          </div>
+        </section>
+        <div class="view">
+          <section class="card">
+            <h2>History <span class="sub" id="hcount"></span></h2>
+            <p class="note" style="margin:0">Every save keeps the previous version (last 30). Click one to load it into the editor, then save to restore it.</p>
+            <div class="hist" id="hist"><span class="empty">No file selected.</span></div>
+          </section>
+          <section class="card test">
+            <h2>Test the chat</h2>
+            <p class="note" style="margin:0">Changes reach the chat and the live avatar within about a minute.</p>
+            <input id="q" placeholder="e.g. What did Mateus build with Alexa?">
+            <div class="row"><button class="btn g s" id="ask">Ask</button><select id="qlang" style="width:auto"><option value="en">EN</option><option value="de">DE</option></select></div>
+            <div class="answer" id="answer" hidden></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== job hunt ===== -->
+    <div class="view" id="v-jobs" hidden>
+      <section class="card">
+        <h2>Applications <span class="sub">your Claude sheet</span></h2>
+        <a class="sheet" id="sheetLink" target="_blank" rel="noopener" hidden>
+          <span class="sheet-ic">▦</span>
+          <span><b>Open my applications sheet</b><small>Your tracker in Claude, where you follow every application</small></span>
+          <span class="sheet-go">↗</span>
+        </a>
+        <p class="note" id="sheetMissing" style="margin:0" hidden>Set APPLICATIONS_URL in Vercel to link your sheet here.</p>
+      </section>
+      <section class="card">
+        <h2>Job portals <span class="sub">quick access</span></h2>
+        <div class="portals" id="portals"></div>
+        <div class="row"><p class="note" style="margin:0">Logins stay in your browser's password manager. Nothing about your portal accounts is stored here.</p><div class="status" id="jstatus"></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="dPortal">
+  <form method="dialog" id="fPortal">
+    <h3>Add portal</h3>
+    <label>Name<input name="name" required maxlength="40"></label>
+    <label>Link<input name="url" type="url" required placeholder="https://…" maxlength="500"></label>
+    <label>Note (saved search, filters …)<input name="note" maxlength="60"></label>
+    <div class="row"><button class="btn p" value="save">Add</button><button class="btn g" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const el = (tag, props = {}, ...kids) => {
+    const n = Object.assign(document.createElement(tag), props);
+    for (const k of kids) if (k != null) n.append(k);
+    return n;
+  };
+  const api = async (op, { method = 'GET', params = {}, body } = {}) => {
+    const q = new URLSearchParams({ op, ...params });
+    const r = await fetch('/api/admin?' + q, {
+      method, credentials: 'same-origin',
+      headers: method === 'GET' ? {} : { 'content-type': 'application/json', 'x-admin': '1' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    let data = {};
+    try { data = await r.json(); } catch (_) {}
+    if (r.status === 401 && op !== 'me') { showGate(); }
+    if (!r.ok) throw Object.assign(new Error(data.error || 'http_' + r.status), { status: r.status });
+    return data;
+  };
+  const ERR = {
+    conflict: 'Someone (another tab?) changed this file meanwhile. Reload it first.',
+    storage_forbidden: 'The Cloud Run service account may not write to the bucket yet.',
+    storage_not_configured: 'KNOWLEDGE_URL / KNOWLEDGE_SECRET missing in Vercel.',
+    storage_unreachable: 'Cloud Run did not answer. Try again in a moment.',
+    not_found: 'Not found (is the new avatar-proxy deployed?).',
+    too_large: 'Too large (max 200 KB per file).',
+    bad_name: 'File names: letters, numbers, - _ . and end in .md or .txt.',
+  };
+  const msg = e => ERR[e.message] || 'Error: ' + e.message;
+  const kb = n => n < 1024 ? n + ' B' : (n / 1024).toFixed(1) + ' KB';
+  const fmt = iso => new Date(iso).toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+
+  // ================= auth =================
+  // signed out: the login page with Alex at the door (login.html); the plain gate below is only a fallback
+  function showGate() { $('#app').hidden = true; location.replace('/login'); }
+  function showApp(email, name, sheet) {
+    showSheet(sheet);
+    $('#gate').hidden = true; $('#app').hidden = false;
+    $('#meName').textContent = name || 'Mateus';
+    $('#meName').title = email;
+    $('#hello').textContent = `${greet()}, ${name || 'Mateus'}`;
+    loadFiles(); loadJobs();
+  }
+  async function boot() {
+    try { const me = await api('me'); return showApp(me.email, '', me.applicationsUrl); } catch (e) { if (e.status === 401) return showGate(); }
+    $('#gate').hidden = false;
+    const cfg = await api('config').catch(() => ({}));
+    if (!cfg.clientId) { $('#gsetup').hidden = false; return; }
+    const s = el('script', { src: 'https://accounts.google.com/gsi/client', async: true });
+    s.onload = () => {
+      google.accounts.id.initialize({ client_id: cfg.clientId, callback: onCredential, auto_select: true, itp_support: true });
+      google.accounts.id.renderButton($('#gbtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', width: 320 });
+      google.accounts.id.prompt();
+    };
+    document.head.append(s);
+  }
+  async function onCredential({ credential }) {
+    $('#gerr').hidden = true;
+    try { const r = await api('login', { method: 'POST', body: { credential } }); showApp(r.email, r.name, r.applicationsUrl); }
+    catch (e) {
+      $('#gerr').hidden = false;
+      $('#gerr').textContent = e.message === 'not_allowed' ? 'This Google account has no access.' : msg(e);
+    }
+  }
+  $('#logout').onclick = async () => {
+    if (dirty() && !confirm('Discard unsaved changes?')) return;
+    await api('logout', { method: 'POST' }).catch(() => {});
+    try { google.accounts.id.disableAutoSelect(); } catch (_) {}
+    location.assign('/login');
+  };
+
+  // ================= nav =================
+  document.querySelectorAll('.nav[data-view]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.nav[data-view]').forEach(n => n.classList.toggle('on', n === b));
+    $('#v-knowledge').hidden = b.dataset.view !== 'knowledge';
+    $('#v-jobs').hidden = b.dataset.view !== 'jobs';
+    history.replaceState(null, '', b.dataset.view === 'jobs' ? '#jobs' : location.pathname);
+  });
+  if (location.hash === '#jobs') document.querySelector('.nav[data-view=jobs]').click();
+
+  // ================= knowledge =================
+  let files = [], cur = null; // cur = { name, generation, original }
+  const ed = $('#editor');
+  const dirty = () => cur && ed.value !== cur.original;
+  const kstatus = (t, cls = '') => { const s = $('#kstatus'); s.textContent = t; s.className = 'status ' + cls; };
+  function syncButtons() {
+    $('#save').disabled = !cur || !dirty();
+    $('#revert').disabled = !cur || !dirty();
+    $('#del').disabled = !cur || !cur.generation;
+    const chip = document.querySelector('.chip.on');
+    if (chip) {
+      chip.querySelector('.dot')?.remove();
+      if (dirty()) chip.append(el('span', { className: 'dot' }));
+    }
+    if (cur && dirty()) kstatus(`unsaved: ${ed.value.length - cur.original.length >= 0 ? '+' : ''}${ed.value.length - cur.original.length} chars`);
+  }
+  ed.addEventListener('input', syncButtons);
+  addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's' && !$('#v-knowledge').hidden) { e.preventDefault(); if (!$('#save').disabled) save(); }
+  });
+
+  function renderFiles() {
+    const box = $('#files'); box.textContent = '';
+    for (const f of files) {
+      const b = el('button', { className: 'chip' + (cur && cur.name === f.name ? ' on' : ''), textContent: f.name, title: `${kb(f.size)} · ${fmt(f.updated)}${f.readByChat ? '' : ' · README files are not read by the chat'}` });
+      b.onclick = () => open(f.name);
+      box.append(b);
+    }
+    if (cur && !cur.generation) box.append(el('button', { className: 'chip on', textContent: cur.name }));
+    const add = el('button', { className: 'chip add', textContent: '+ new file' });
+    add.onclick = newFile;
+    box.append(add);
+    syncButtons();
+  }
+  async function loadFiles(selectName) {
+    try {
+      files = (await api('files')).files;
+      renderFiles();
+      const pick = selectName || (cur && cur.name) || (files[0] && files[0].name);
+      if (pick && (!cur || cur.name !== pick)) open(pick, true);
+      if (!files.length && !cur) kstatus('The bucket has no .md/.txt files yet.');
+    } catch (e) { $('#files').textContent = ''; $('#files').append(el('span', { className: 'err', textContent: msg(e) })); }
+  }
+  async function open(name, force) {
+    if (!force && dirty() && !confirm('Discard unsaved changes?')) return;
+    kstatus('loading…');
+    try {
+      const f = await api('file', { params: { name } });
+      cur = { name, generation: f.generation, original: f.text };
+      ed.value = f.text; ed.disabled = false;
+      kstatus(`${name} · ${kb(new Blob([f.text]).size)}`);
+      renderFiles(); loadHistory();
+    } catch (e) { kstatus(msg(e), 'bad'); }
+  }
+  function newFile() {
+    if (dirty() && !confirm('Discard unsaved changes?')) return;
+    let name = (prompt('New file name (e.g. hobbies.md)') || '').trim();
+    if (!name) return;
+    if (!/\.(md|txt)$/i.test(name)) name += '.md';
+    if (files.some(f => f.name === name)) return open(name, true);
+    cur = { name, generation: '', original: '' };
+    ed.value = `## ${name.replace(/\.(md|txt)$/i, '')}\n\n`; ed.disabled = false; ed.focus();
+    renderFiles(); loadHistory();
+  }
+  async function save() {
+    if (!cur) return;
+    $('#save').disabled = true; kstatus('saving…');
+    try {
+      const r = await api('file', { method: 'PUT', params: { name: cur.name }, body: { text: ed.value, generation: cur.generation || undefined } });
+      cur = { name: cur.name, generation: r.generation, original: ed.value };
+      kstatus(`saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · live within a minute`, 'ok');
+      await loadFiles(cur.name); loadHistory();
+    } catch (e) { kstatus(msg(e), 'bad'); syncButtons(); }
+  }
+  $('#save').onclick = save;
+  $('#revert').onclick = () => { if (cur) { ed.value = cur.original; syncButtons(); kstatus('changes discarded'); } };
+  $('#del').onclick = async () => {
+    if (!cur || !cur.generation || !confirm(`Delete ${cur.name}? The chat stops using it. A copy stays in the history.`)) return;
+    try {
+      await api('file', { method: 'DELETE', params: { name: cur.name, generation: cur.generation } });
+      kstatus(`${cur.name} deleted`, 'ok'); cur = null; ed.value = ''; ed.disabled = true;
+      loadFiles(); $('#hist').textContent = '';
+    } catch (e) { kstatus(msg(e), 'bad'); }
+  };
+  async function loadHistory() {
+    const box = $('#hist'); box.textContent = ''; $('#hcount').textContent = '';
+    if (!cur || !cur.generation) { box.append(el('span', { className: 'empty', textContent: 'No earlier versions yet.' })); return; }
+    try {
+      const { versions } = await api('history', { params: { name: cur.name } });
+      $('#hcount').textContent = versions.length ? versions.length + ' versions' : '';
+      if (!versions.length) box.append(el('span', { className: 'empty', textContent: 'No earlier versions yet. They appear after the first save.' }));
+      for (const v of versions) {
+        const when = v.id.replace(/^(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)-(\d+)Z$/, '$1T$2:$3:$4.$5Z');
+        const b = el('button', {}, el('span', { textContent: fmt(when) }), el('span', { textContent: kb(v.size) }));
+        b.onclick = async () => {
+          if (dirty() && !confirm('Discard unsaved changes?')) return;
+          try {
+            const { text } = await api('version', { params: { name: cur.name, id: v.id } });
+            ed.value = text; syncButtons();
+            box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+            kstatus('old version loaded · save to restore it');
+          } catch (e) { kstatus(msg(e), 'bad'); }
+        };
+        box.append(b);
+      }
+    } catch (e) { box.append(el('span', { className: 'err', textContent: msg(e) })); }
+  }
+
+  // test the chat (the public chat API, free questions bypass presets only if worded freely)
+  $('#ask').onclick = async () => {
+    const q = $('#q').value.trim(); if (!q) return;
+    const a = $('#answer'); a.hidden = false; a.textContent = 'thinking…';
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang: $('#qlang').value, messages: [{ role: 'user', content: q }] }) });
+      const d = await r.json();
+      a.textContent = d.reply || d.error || 'no answer';
+    } catch (_) { a.textContent = 'The chat did not answer.'; }
+  };
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') $('#ask').click(); });
+
+  // ================= job hunt =================
+  const DEFAULT_PORTALS = [
+    { name: 'StepStone', url: 'https://www.stepstone.de/', note: '' },
+    { name: 'Indeed', url: 'https://de.indeed.com/', note: '' },
+    { name: 'LinkedIn Jobs', url: 'https://www.linkedin.com/jobs/', note: '' },
+    { name: 'BA Jobbörse', url: 'https://www.arbeitsagentur.de/jobsuche/', note: 'Bundesagentur für Arbeit' },
+    { name: 'XING Jobs', url: 'https://www.xing.com/jobs', note: '' },
+  ];
+  let jobs = { portals: DEFAULT_PORTALS }, jgen = '0', saving = Promise.resolve();
+  const jstatus = (t, cls = '') => { const s = $('#jstatus'); s.textContent = t; s.className = 'status ' + cls; };
+  const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+
+  function showSheet(url) {
+    const ok = safeUrl(url);
+    $('#sheetLink').hidden = !ok; $('#sheetMissing').hidden = !!ok;
+    if (ok) $('#sheetLink').href = ok;
+  }
+  async function loadJobs() {
+    try {
+      const r = await api('data', { params: { key: 'jobs' } });
+      jgen = r.generation || '0';
+      if (r.data) jobs = { ...r.data, portals: r.data.portals || DEFAULT_PORTALS };
+      renderJobs();
+    } catch (e) { renderJobs(); jstatus(msg(e), 'bad'); }
+  }
+  function persist() {
+    renderJobs();
+    saving = saving.then(async () => {
+      jstatus('saving…');
+      try {
+        const r = await api('data', { method: 'PUT', params: { key: 'jobs' }, body: { data: jobs, generation: jgen } });
+        jgen = r.generation; jstatus('saved', 'ok');
+      } catch (e) {
+        jstatus(e.message === 'conflict' ? 'Changed in another tab. Reloaded, please redo your last change.' : msg(e), 'bad');
+        if (e.message === 'conflict') await loadJobs();
+      }
+    });
+  }
+  function renderJobs() {
+    const pb = $('#portals'); pb.textContent = '';
+    jobs.portals.forEach((p, i) => {
+      const a = el('a', { className: 'po', href: safeUrl(p.url), target: '_blank', rel: 'noopener' }, p.name, el('small', { textContent: p.note || new URL(safeUrl(p.url) || 'https://x').host }));
+      const x = el('button', { className: 'x', textContent: '✕', title: 'Remove portal' });
+      x.onclick = e => { e.preventDefault(); if (confirm(`Remove ${p.name}?`)) { jobs.portals.splice(i, 1); persist(); } };
+      a.append(x); pb.append(a);
+    });
+    const add = el('button', { className: 'po add', textContent: '+ add portal' });
+    add.onclick = () => { $('#fPortal').reset(); $('#dPortal').showModal(); };
+    pb.append(add);
+  }
+  $('#dPortal').addEventListener('close', () => {
+    if ($('#dPortal').returnValue !== 'save') return;
+    const d = Object.fromEntries(new FormData($('#fPortal')));
+    if (!safeUrl(d.url)) return jstatus('Portal links must start with https://', 'bad');
+    jobs.portals.push({ name: d.name.trim(), url: d.url.trim(), note: d.note.trim() });
+    persist();
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

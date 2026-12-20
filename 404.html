@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="darkreader-lock">
+<title>404 — Mateus Morgado</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2314151A'/%3E%3Cg transform='translate(4.5 5) scale(.78)'%3E%3Cpath d='M5.5 28V17a5.25 5.25 0 0 1 10.5 0v11M16 17a5.25 5.25 0 0 1 10.5 0v11' stroke='white' stroke-width='5.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34.2' cy='26.6' r='3.6' fill='%23F2B48A'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/assets/memoji-peek.webp">
+<script>
+/* saved preferences, applied before first paint (same keys as index.html) */
+(function(){const r=document.documentElement;let t=null,l=null;
+  try{t=localStorage.getItem('pref-theme');l=localStorage.getItem('pref-lang')}catch(e){}
+  l=new URLSearchParams(location.search).get('lang')||l;
+  if(l!=='de'&&l!=='en')l=/^de\b/i.test(navigator.language||'')?'de':'en';
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  r.dataset.theme=t;r.dataset.lang=l;r.lang=l})();
+</script>
+<style>
+@font-face{font-family:'Cabinet Grotesk';src:url(/assets/fonts/cabinet-grotesk-800.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(/assets/fonts/satoshi-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(/assets/fonts/satoshi-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/assets/fonts/jetbrains-mono-latin.woff2) format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
+:root{
+  --font-display:'Cabinet Grotesk','Satoshi',system-ui,sans-serif;
+  --font-body:'Satoshi',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --text-xs:clamp(.75rem,.72rem + .15vw,.8125rem);
+  --text-sm:clamp(.875rem,.85rem + .12vw,.9375rem);
+  --text-base:clamp(1rem,.97rem + .15vw,1.0625rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --bg:#F4F4F1; --surface:#FFFFFF; --text:#101524; --muted:#4F586E; --faint:#8890A3;
+  --line:rgba(16,21,36,.10); --accent:#1E3A8A; --accent-ink:#FFFFFF; --warm:#F2B48A;
+  /* logo name: same tokens as index.html (white-to-beige on dark, ink-to-beige on light) */
+  --name-grad:linear-gradient(90deg,#101524 15%,#A8643C 100%);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;
+  --orb:var(--grain),radial-gradient(120% 120% at 85% 90%,#F2B48A 0%,#F8DCC8 45%,#FBEFE6 100%);
+  --cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z' fill='%2314151A' stroke='%23F2B48A' stroke-width='1.8'/%3E%3C/svg%3E") 5 5,auto;
+  --cur-pointer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14z' fill='%2314151A' stroke='%23F2B48A' stroke-width='1.8'/%3E%3Cpath d='M10 9v3M14 10v2M18 11v1.5' fill='none' stroke='%23F2B48A' stroke-width='1.5'/%3E%3C/svg%3E") 9 2,pointer;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0E16; --surface:#121724; --text:#E9EDF6; --muted:#9FA8BD; --faint:#6B7489;
+  --line:rgba(255,255,255,.09); --accent:#F4F7FF; --accent-ink:#0B0E16;
+  --name-grad:linear-gradient(90deg,#F4F7FF 15%,#F8DCC8 100%);
+  --orb:var(--grain),radial-gradient(110% 110% at 88% 92%,#4A3428 0%,#1D2440 42%,#141B33 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{cursor:var(--cur)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;-webkit-font-smoothing:antialiased}
+a,button{cursor:var(--cur-pointer)}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+[data-lang="de"] [lang="en"]:not(html){display:none!important}
+[data-lang="en"] [lang="de"]:not(html){display:none!important}
+.container{width:min(100% - 2rem,1000px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-size:var(--text-sm);font-weight:700}
+.brand .ln{font-style:normal;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tools{display:flex;gap:.4rem}
+.pill-btn{appearance:none;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;height:36px;min-width:36px;padding:0 .7rem;border-radius:999px;font:500 var(--text-xs)/1 var(--font-mono);display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+.pill-btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.pill-btn svg{width:16px;height:16px}
+.lang-btn .on{font-weight:700}.lang-btn .off{opacity:.45}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem 0 3.5rem}
+.code{display:flex;align-items:flex-end;justify-content:center;gap:clamp(.25rem,1.5vw,1rem);font:800 clamp(7rem,4rem + 16vw,15rem)/.8 var(--font-display);letter-spacing:-.04em;margin:0;user-select:none}
+.code .d{display:block;transform:translateY(.02em)}
+/* the "0": a grainy orb with the memoji peeking out over its top edge */
+.zero{position:relative;width:.9em;height:.9em;flex:none;appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;margin-bottom:.02em;-webkit-tap-highlight-color:transparent}
+.zero::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orb)}
+.zero .clip{position:absolute;inset:0;clip-path:inset(-45% -10% 0 -10% round 0 0 50% 50%)}
+.zero img{position:absolute;left:50%;bottom:-3%;width:100%;height:auto;transform:translateX(-50%);transform-origin:50% 100%;animation:peek 5.5s var(--ease) infinite}
+.zero:hover img,.zero.shy img{animation:none;transform:translateX(-50%) translateY(14%)}
+.zero img{transition:transform .45s var(--ease)}
+@keyframes peek{0%,62%,100%{transform:translateX(-50%) translateY(0) rotate(0)}68%{transform:translateX(-50%) translateY(10%) rotate(-2deg)}80%{transform:translateX(-50%) translateY(10%) rotate(-2deg)}88%{transform:translateX(-50%) translateY(-1.5%) rotate(1deg)}}
+.bubble{position:absolute;left:78%;top:-34%;font:500 var(--text-xs)/1.3 var(--font-mono);letter-spacing:.01em;white-space:nowrap;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:.55rem .8rem;border-radius:14px 14px 14px 4px;box-shadow:0 10px 30px rgba(0,0,0,.08);opacity:0;transform:translateY(6px) scale(.96);transform-origin:0 100%;transition:opacity .25s,transform .35s var(--ease);pointer-events:none;z-index:2}
+.bubble.on{opacity:1;transform:none}
+
+.eyebrow{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted);letter-spacing:.02em;margin:2.2rem 0 0}
+.path{display:inline-block;max-width:min(80vw,26ch);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;color:var(--text);white-space:nowrap}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,1.4rem + 2.4vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:.5rem 0 .8rem}
+.lead{color:var(--muted);max-width:34rem;margin:0 auto}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;font:600 var(--text-sm)/1 var(--font-body);text-decoration:none;border-radius:999px;transition:transform .3s var(--ease),background .25s,box-shadow .3s;border:0}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-radius:22px 22px 22px 6px}
+[data-theme="dark"] .btn-primary{background:var(--grain),linear-gradient(90deg,#F4F7FF 0%,#F4F7FF 66%,#F8DCC8 100%)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,21,36,.18)}
+.btn-primary:hover svg{transform:translateX(-3px)}
+.btn-ghost{background:transparent;color:inherit;border:1.5px solid color-mix(in srgb,currentColor 22%,transparent)}
+.btn-ghost:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.btn-ghost:hover svg{transform:translate(2px,-2px)}
+footer{padding:1.6rem 0;font-size:var(--text-xs);color:var(--faint);border-top:1px solid var(--line)}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{text-decoration:none}footer a:hover{color:var(--text)}
+@media (max-width:520px){.bubble{left:auto;right:30%;top:-40%;border-radius:14px 14px 4px 14px;transform-origin:100% 100%}}
+@media (prefers-reduced-motion:reduce){.zero img{animation:none;transition:none}}
+/* Button labels: trim the line box to cap height + baseline so text sits optically centred */
+:is(.btn,.pill-btn),:is(.btn,.pill-btn) :is(span,.lbl){text-box:trim-both cap alphabetic}
+</style>
+</head>
+<body>
+<div class="container top">
+  <a class="brand" href="/" aria-label="Mateus Morgado">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5.5 28V17a5.25 5.25 0 0 1 10.5 0v11M16 17a5.25 5.25 0 0 1 10.5 0v11" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.2" cy="26.9" r="3.2" fill="#F2B48A"/></svg>
+    <b>Mateus <i class="ln">Morgado</i></b>
+  </a>
+  <div class="tools">
+    <button class="pill-btn lang-btn" id="langBtn" aria-label="Sprache wechseln / Switch language"><span class="de">DE</span>/<span class="en">EN</span></button>
+    <button class="pill-btn" id="themeBtn" aria-label="Farbschema wechseln / Switch theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div>
+
+<main class="container">
+  <p class="code" aria-label="404">
+    <span class="d" aria-hidden="true">4</span>
+    <button class="zero" id="zero" type="button" aria-label="Memoji">
+      <span class="clip"><img src="/assets/memoji-peek.webp" alt="" width="292" height="362"></span>
+      <span class="bubble" id="bubble" aria-live="polite"></span>
+    </button>
+    <span class="d" aria-hidden="true">4</span>
+  </p>
+
+  <p class="eyebrow"><span lang="de">Fehler 404 · </span><span lang="en">Error 404 · </span><span class="path" id="path">/</span></p>
+  <h1><span lang="de">Ich kann nicht hinsehen.</span><span lang="en">I can't look.</span></h1>
+  <p class="lead">
+    <span lang="de">Diese Seite gibt es nicht. Vielleicht ist sie umgezogen, vielleicht gab es sie nie. Oder sie versteckt sich noch besser als ich.</span>
+    <span lang="en">This page doesn't exist. Maybe it moved, maybe it never did. Or it's hiding even better than I am.</span>
+  </p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span lang="de">Zur Startseite</span><span lang="en">Back to the homepage</span></a>
+    <a class="btn btn-ghost" href="/#chat"><span lang="de">Frag meine KI, wo sie ist</span><span lang="en">Ask my AI where it went</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="yr">2026</span> Mateus Morgado</span>
+    <a href="/impressum.html">Impressum</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const pref={set(k,v){try{localStorage.setItem('pref-'+k,v)}catch(e){}}};
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  let p=decodeURIComponent(location.pathname||'/');document.getElementById('path').textContent=p;
+
+  let theme=root.dataset.theme==='dark'?'dark':'light';
+  const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  const moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  const ico=document.getElementById('themeIco');
+  function applyTheme(){root.dataset.theme=theme;ico.innerHTML=theme==='dark'?sun:moon}
+  applyTheme();
+  document.getElementById('themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyTheme();pref.set('theme',theme)});
+
+  const langBtn=document.getElementById('langBtn');
+  let lang=root.dataset.lang==='en'?'en':'de';
+  function applyLang(){root.dataset.lang=lang;root.lang=lang;
+    langBtn.querySelector('.de').className='de '+(lang==='de'?'on':'off');
+    langBtn.querySelector('.en').className='en '+(lang==='en'?'on':'off');
+    document.title=(lang==='de'?'Seite nicht gefunden':'Page not found')+' · 404 — Mateus Morgado'}
+  applyLang();
+  langBtn.addEventListener('click',()=>{lang=lang==='de'?'en':'de';applyLang();pref.set('lang',lang)});
+
+  /* poke the memoji: he ducks and says something */
+  const lines={
+    de:['Ist sie schon weg?','Ich hab nichts gesehen. Ehrlich.','Das war ich nicht.','Sag Bescheid, wenn’s vorbei ist.','Hast du es mit Neustarten versucht?','Kein Ticket, kein Fehler.','Okay, das war vielleicht ich.'],
+    en:['Is it gone yet?','I saw nothing. Honestly.','That wasn’t me.','Tell me when it’s over.','Have you tried turning it off and on again?','No ticket, no bug.','Okay, that might have been me.']};
+  const zero=document.getElementById('zero'),bubble=document.getElementById('bubble');
+  let i=0,t;
+  zero.addEventListener('click',()=>{
+    const l=lines[lang];bubble.textContent=l[i++%l.length];
+    bubble.classList.add('on');zero.classList.add('shy');
+    clearTimeout(t);t=setTimeout(()=>{bubble.classList.remove('on');zero.classList.remove('shy')},2600);
+  });
+})();
+</script>
+</body>
+</html>
